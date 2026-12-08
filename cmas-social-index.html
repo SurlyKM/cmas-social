@@ -109,16 +109,18 @@ input,select,textarea,button{font-family:var(--font)}
 /* ============================================================
    APP SHELL
    ============================================================ */
-.app{display:flex;flex-direction:column;height:100%}
-.app-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;z-index:10}
-.app-title{font-size:17px;font-weight:700;letter-spacing:-0.02em}
+.app{display:flex;flex-direction:column;height:100%;max-width:720px;margin:0 auto;border-left:1px solid transparent;border-right:1px solid transparent}
+@media (min-width:721px){.app{border-color:var(--border)}}
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 8px 16px;min-height:56px;background:var(--bg);flex-shrink:0;z-index:10}
+.app-title{font-size:22px;font-weight:700;letter-spacing:-0.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .app-title span{color:var(--primary)}
-.app-content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.app-content{flex:1;min-height:0;overflow:hidden}
 
 /* Tab bar */
 .tab-bar{display:flex;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0;padding-bottom:var(--safe-b)}
-.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border:none;background:none;color:var(--text-faint);font:500 10px var(--font);cursor:pointer;transition:color .15s;-webkit-tap-highlight-color:transparent}
-.tab-btn svg{width:22px;height:22px}
+.tab-btn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:none;background:none;color:var(--text-faint);font:600 11px var(--font);cursor:pointer;transition:color .15s;-webkit-tap-highlight-color:transparent}
+.tab-btn svg{width:23px;height:23px}
 .tab-btn.active{color:var(--primary)}
 
 /* ============================================================
@@ -126,6 +128,31 @@ input,select,textarea,button{font-family:var(--font)}
    ============================================================ */
 .screen{display:none;height:100%}
 .screen.active{display:flex;flex-direction:column}
+.screen-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 12px calc(96px + var(--safe-b))}
+
+/* Toolbar under the header: prev / label / next and screen actions */
+.toolbar{display:flex;align-items:center;gap:4px;padding:2px 12px 10px;flex-shrink:0}
+.toolbar-spacer{flex:1}
+.toolbar-label{display:inline-flex;align-items:center;gap:4px;padding:8px 8px;border:none;border-radius:10px;background:none;color:var(--text);font:700 16px var(--font);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.toolbar-label:active{background:var(--surface-2)}
+.toolbar-label svg{width:16px;height:16px;color:var(--text-dim);transition:transform .2s}
+.toolbar-label.open svg{transform:rotate(180deg)}
+.toolbar-label.static{cursor:default}
+
+/* Segmented control */
+.seg{display:flex;background:var(--surface-2);border-radius:11px;padding:3px;gap:2px}
+.seg-full{flex:1}
+.seg-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:6px 12px;border:none;border-radius:8px;background:none;color:var(--text-dim);font:600 13px var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.seg-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+
+/* Sections inside a screen */
+.section{margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.section-title{font-size:13px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em}
+.link-btn{background:none;border:none;color:var(--primary);font:600 13px var(--font);cursor:pointer;padding:10px 2px;-webkit-tap-highlight-color:transparent}
+.empty{padding:28px 20px;text-align:center;color:var(--text-dim);font-size:14px;line-height:1.5;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
+.empty-emoji{font-size:30px;display:block;margin-bottom:6px}
+.empty .btn{margin-top:12px}
 
 /* ============================================================
    GATE SCREENS
@@ -163,50 +190,56 @@ input,select,textarea,button{font-family:var(--font)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-icon{width:44px;height:44px;padding:0;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;-webkit-tap-highlight-color:transparent;flex-shrink:0}
 .btn-icon:hover{color:var(--text);background:var(--surface-3)}
-.btn-icon svg{width:18px;height:18px}
+.btn-icon svg{width:20px;height:20px}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-icon.btn-sm-icon{width:36px;height:36px}
+.btn-icon.btn-sm-icon svg{width:17px;height:17px}
 
 /* FAB */
-.fab{position:fixed;bottom:calc(68px + var(--safe-b));right:16px;width:52px;height:52px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(124,107,240,.4);z-index:9;display:flex;align-items:center;justify-content:center;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.fab{position:absolute;bottom:calc(74px + var(--safe-b));right:16px;width:56px;height:56px;border-radius:18px;background:var(--primary);color:#fff;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(124,107,240,.45);z-index:9;display:flex;align-items:center;justify-content:center;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.fab svg{width:26px;height:26px}
 .fab:active{transform:scale(.92)}
+.app{position:relative}
 
 /* ============================================================
    WEEK VIEW CALENDAR
    ============================================================ */
-.week-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
-.week-label{font-size:16px;font-weight:600}
-.week-nav{display:flex;gap:4px;align-items:center}
-.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 12px;margin-bottom:4px}
-.week-day-col{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;cursor:pointer;transition:background .1s;-webkit-tap-highlight-color:transparent}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px}
+.week-day-col{display:flex;flex-direction:column;align-items:center;padding:8px 2px 7px;border-radius:12px;cursor:pointer;transition:background .1s;-webkit-tap-highlight-color:transparent}
 .week-day-col.today{background:var(--primary-dim)}
+.week-day-col.today .week-day-num{color:var(--primary)}
 .week-day-col.selected{background:var(--primary);color:#fff}
-.week-day-col.selected .week-day-name{color:#fff}
-.week-day-name{font-size:10px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
-.week-day-num{font-size:15px;font-weight:700;margin-top:2px}
-.week-day-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:3px;opacity:0}
+.week-day-col.selected .week-day-name,.week-day-col.selected .week-day-num{color:#fff}
+.week-day-name{font-size:11px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
+.week-day-num{font-size:17px;font-weight:700;margin-top:1px}
+.week-day-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:4px;opacity:0}
 .week-day-dot.has-events{opacity:1}
 .week-day-col.selected .week-day-dot{background:#fff}
 
-/* Day event list */
-.day-header{padding:8px 16px;font-size:13px;font-weight:600;color:var(--text-dim)}
-.day-events{flex:1;overflow-y:auto;padding:0 12px 80px}
-.day-empty{padding:40px 24px;text-align:center;color:var(--text-faint);font-size:14px}
+/* Agenda: days grouped from the selected day onwards */
+.agenda-day{margin-top:16px}
+.agenda-day-head{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}
+.agenda-day-name{font-size:15px;font-weight:700}
+.agenda-day-date{font-size:13px;color:var(--text-dim)}
+.agenda-day-empty{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--text-dim);font-size:14px}
+.day-empty{padding:32px 24px;text-align:center;color:var(--text-dim);font-size:14px;line-height:1.5}
 
-/* Event card (mobile) */
-.ev-card{display:flex;gap:10px;padding:12px;margin-bottom:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:background .1s;-webkit-tap-highlight-color:transparent}
+/* Event card */
+.ev-card{display:flex;gap:12px;padding:13px 14px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:background .1s;-webkit-tap-highlight-color:transparent}
 .ev-card:active{background:var(--surface-2)}
 .ev-bar{width:4px;border-radius:2px;flex-shrink:0}
 .ev-body{flex:1;min-width:0}
-.ev-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-meta{font-size:12px;color:var(--text-dim);margin-top:1px}
-.ev-badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
-.ev-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.ev-title{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-meta{font-size:13px;color:var(--text-dim);margin-top:2px}
+.ev-badges{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.ev-badge{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:600}
 
 /* ============================================================
    MONTH VIEW (secondary)
    ============================================================ */
-.month-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px;gap:2px}
-.month-weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px;margin-bottom:2px}
-.month-weekday{text-align:center;font-size:10px;font-weight:600;color:var(--text-faint);padding:4px;text-transform:uppercase}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.month-weekdays{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
+.month-weekday{text-align:center;font-size:11px;font-weight:600;color:var(--text-faint);padding:4px;text-transform:uppercase}
 .month-cell{min-height:44px;padding:3px;border-radius:8px;cursor:pointer;transition:background .1s;text-align:center;-webkit-tap-highlight-color:transparent}
 .month-cell:active{background:var(--surface-2)}
 .month-cell.today{background:var(--primary-dim)}
@@ -216,37 +249,31 @@ input,select,textarea,button{font-family:var(--font)}
 .month-cell-dots{display:flex;justify-content:center;gap:2px;margin-top:2px}
 .month-dot{width:5px;height:5px;border-radius:50%}
 
-/* View toggle */
-.view-toggle{display:flex;background:var(--surface-2);border-radius:8px;padding:2px;gap:2px}
-.view-toggle-btn{padding:5px 10px;border:none;background:none;border-radius:6px;font:500 11px var(--font);color:var(--text-dim);cursor:pointer;transition:all .15s}
-.view-toggle-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-
 /* ============================================================
    AVAILABILITY VIEW
    ============================================================ */
 :root{--free:#1D9E75;--part:#EF9F27;--busy:#E24B4A;--awayc:#8b6bf0}
-.avail-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 10px}
-.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px;gap:3px}
-.heat-cell{min-height:52px;border-radius:8px;padding:5px 2px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;justify-content:center;transition:transform .1s}
+.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.heat-cell{min-height:56px;border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;justify-content:center;transition:transform .1s}
 .heat-cell:active{transform:scale(.94)}
 .heat-cell.other{opacity:.22}
-.heat-num{font-size:13px;font-weight:700;line-height:1.1}
-.heat-count{font-size:9px;font-weight:600;margin-top:1px;opacity:.9}
+.heat-num{font-size:15px;font-weight:700;line-height:1.1}
+.heat-count{font-size:11px;font-weight:700;margin-top:2px;opacity:.9}
 .heat-cell.today{box-shadow:inset 0 0 0 2px var(--primary)}
-.heat-legend{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 12px 4px;font-size:11px;color:var(--text-faint)}
+.heat-legend{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 12px 4px;font-size:12px;color:var(--text-dim)}
 .heat-legend-scale{display:flex;gap:2px}
 .heat-legend-box{width:18px;height:11px;border-radius:2px}
-.grid-nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px 8px;font-size:12px;color:var(--text-dim)}
-.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 12px}
+.grid-nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 0 8px;font-size:12px;color:var(--text-dim)}
+.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .pgrid{border-collapse:separate;border-spacing:0;width:100%}
-.pgrid th{font-size:10px;font-weight:600;color:var(--text-faint);padding:0 0 6px;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.pgrid th{font-size:11px;font-weight:600;color:var(--text-faint);padding:0 0 6px;text-align:center;text-transform:uppercase;letter-spacing:.03em}
 .pgrid th.today-col{color:var(--primary)}
-.pgrid th:first-child{text-align:left;width:74px;min-width:74px}
+.pgrid th:first-child{text-align:left;width:78px;min-width:78px}
 .pgrid td{padding:2px}
 .pgrid td:first-child{padding-right:8px}
-.pname{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px}
+.pname{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78px}
 .pname i{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
-.pcell{height:26px;border-radius:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcell{height:30px;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pcell.am-busy{background:linear-gradient(to bottom,var(--busy) 50%,var(--free) 50%)}
 .pcell.pm-busy{background:linear-gradient(to bottom,var(--free) 50%,var(--busy) 50%)}
 .pcell.am-away{background:linear-gradient(to bottom,var(--awayc) 50%,var(--free) 50%)}
@@ -276,7 +303,7 @@ input,select,textarea,button{font-family:var(--font)}
 #modal-dialog{z-index:300}
 .panel.open{display:flex}
 .panel-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)}
-.panel-body{position:absolute;bottom:0;left:0;right:0;max-height:90vh;max-height:90dvh;padding-bottom:var(--safe-b);background:var(--surface);border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;flex-direction:column;overflow:hidden;animation:slideUp .2s ease-out}
+.panel-body{position:absolute;bottom:0;left:0;right:0;max-width:720px;margin:0 auto;max-height:90vh;max-height:90dvh;padding-bottom:var(--safe-b);background:var(--surface);border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;flex-direction:column;overflow:hidden;animation:slideUp .2s ease-out}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .panel-handle{width:44px;height:5px;background:var(--border);border-radius:3px;margin:8px auto 4px;flex-shrink:0}
 .panel-grab{padding:2px 0 4px;flex-shrink:0;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
@@ -312,14 +339,22 @@ input,select,textarea,button{font-family:var(--font)}
    CHAT
    ============================================================ */
 .detail-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.chat-area{padding:10px 16px;min-height:120px}
-.chat-msg{margin-bottom:10px}
-.chat-msg-head{display:flex;align-items:baseline;gap:6px}
+.chat-area{padding:12px 16px;min-height:120px}
+.chat-msg{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:8px}
+.chat-msg.mine{align-items:flex-end}
+.chat-msg-head{display:flex;align-items:baseline;gap:6px;margin:0 4px 2px}
 .chat-msg-name{font-size:12px;font-weight:700}
-.chat-msg-time{font-size:10px;color:var(--text-faint)}
-.chat-msg-text{font-size:14px;margin-top:2px;word-break:break-word}
-.chat-input-row{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
-.chat-input-row input{flex:1;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:15px;outline:none}
+.chat-msg-time{font-size:11px;color:var(--text-faint)}
+.chat-msg-text{font-size:15px;line-height:1.4;word-break:break-word;background:var(--surface-2);padding:8px 12px;border-radius:16px 16px 16px 4px;max-width:85%}
+.chat-msg.mine .chat-msg-text{background:var(--primary);color:#fff;border-radius:16px 16px 4px 16px}
+.chat-msg.cont .chat-msg-head{display:none}
+.chat-msg.cont{margin-top:-4px}
+.chat-system{text-align:center;font-size:12px;color:var(--accent);background:var(--accent-dim);padding:6px 12px;border-radius:12px;margin:6px auto;display:inline-block}
+.chat-input-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
+.chat-input-row input{flex:1;min-width:0;padding:11px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:16px;outline:none}
+.chat-input-row input:focus{border-color:var(--primary)}
+.chat-input-row .btn{border-radius:22px}
+.sheet-heading{font-size:12px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;padding:12px 16px 0}
 
 /* ============================================================
    GROUPS
@@ -334,11 +369,87 @@ input,select,textarea,button{font-family:var(--font)}
 /* ============================================================
    ONLINE BAR
    ============================================================ */
-.online-bar{display:none;gap:6px;padding:6px 16px;border-bottom:1px solid var(--border);align-items:center;font-size:11px;color:var(--text-dim);flex-wrap:wrap}
-.online-bar.show{display:flex}
-.online-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 2s infinite;flex-shrink:0}
+.online-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font:700 12px var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.online-tag{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600;color:#fff}
+.online-tag{font-size:12px;padding:4px 10px;border-radius:12px;font-weight:600;color:#fff}
+
+/* ============================================================
+   CREW
+   ============================================================ */
+.crew-row{display:flex;align-items:center;gap:12px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;-webkit-tap-highlight-color:transparent}
+.crew-row.tappable{cursor:pointer}
+.crew-row.tappable:active{background:var(--surface-2)}
+.crew-info{flex:1;min-width:0}
+.crew-name{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.crew-sub{font-size:13px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;flex-shrink:0}
+.you-tag{font-size:11px;font-weight:600;color:var(--text-faint)}
+
+/* ============================================================
+   BOOKS
+   ============================================================ */
+.book-cover{flex-shrink:0;border-radius:6px;overflow:hidden;background:linear-gradient(145deg,var(--primary),#4b3bb8);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.book-cover .bc-fallback{padding:4px;font-size:11px;line-height:1.2;word-break:break-word}
+.bc-sm{width:44px;height:66px}
+.bc-md{width:72px;height:108px}
+.bc-lg{width:110px;height:165px}
+.bc-lg .bc-fallback{font-size:15px}
+.now-card{background:linear-gradient(160deg,var(--primary-dim),var(--surface) 70%);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.now-top{display:flex;gap:14px}
+.now-label{font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.08em}
+.now-title{font-size:19px;font-weight:700;line-height:1.25;margin-top:3px}
+.now-author{font-size:14px;color:var(--text-dim);margin-top:2px}
+.now-meta{font-size:13px;color:var(--text-dim);margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.progress-track{height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:4px;transition:width .3s}
+.my-progress{margin-top:14px}
+.my-progress-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.my-progress input[type=range]{width:100%;accent-color:var(--primary);height:28px}
+.reader-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.reader-row .progress-track{flex:1}
+.reader-pct{width:38px;text-align:right;font-weight:700;color:var(--text-dim);font-size:12px}
+.mini-avatar{width:26px;height:26px;border-radius:50%;color:#fff;font:700 10px var(--font);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--surface)}
+.avatar-stack{display:flex}
+.avatar-stack .mini-avatar+.mini-avatar{margin-left:-7px}
+.now-actions{display:flex;gap:8px;margin-top:14px}
+.now-actions .btn{flex:1}
+.book-row{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.book-row:active{background:var(--surface-2)}
+.book-row.is-new{border-left:3px solid var(--danger)}
+.book-row-info{flex:1;min-width:0}
+.book-row-title{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book-row-author{font-size:13px;color:var(--text-dim)}
+.book-row-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--text-faint)}
+.vote-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;height:52px;border-radius:14px;border:2px solid var(--border);background:var(--surface-2);color:var(--text-dim);font:700 14px var(--font);cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.vote-btn span{font-size:17px;line-height:1}
+.vote-btn.voted{border-color:var(--primary);background:var(--primary-dim);color:var(--primary)}
+.vote-btn.leader{box-shadow:0 0 0 3px var(--warning-dim)}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.shelf-item{width:76px;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shelf-item .book-cover{width:76px;height:114px}
+.shelf-title{font-size:12px;font-weight:600;margin-top:6px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shelf-rating{font-size:11px;color:var(--warning);margin-top:2px}
+.stars{display:flex;gap:4px}
+.star-btn{width:40px;height:40px;border:none;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--surface-3);padding:0;-webkit-tap-highlight-color:transparent}
+.star-btn.on{color:var(--warning)}
+.book-hero{display:flex;gap:16px;padding:16px;border-bottom:1px solid var(--border)}
+.book-hero-title{font-size:20px;font-weight:700;line-height:1.25}
+.book-hero-author{font-size:15px;color:var(--text-dim);margin-top:2px}
+.book-hero-meta{font-size:13px;color:var(--text-faint);margin-top:8px;line-height:1.6}
+.book-block{padding:14px 16px;border-bottom:1px solid var(--border)}
+.book-block-title{font-size:12px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.status-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:9px;text-transform:uppercase;letter-spacing:.04em}
+.status-badge.reading{background:var(--primary-dim);color:var(--primary)}
+.status-badge.suggested{background:var(--warning-dim);color:var(--warning)}
+.status-badge.done{background:var(--success-dim);color:var(--success)}
+.ol-results{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ol-result{display:flex;gap:10px;align-items:center;padding:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;text-align:left;color:var(--text);font-family:var(--font);width:100%;-webkit-tap-highlight-color:transparent}
+.ol-result:active{border-color:var(--primary)}
+.ol-hint{font-size:12px;color:var(--text-faint);margin-top:6px;min-height:16px}
+.meetup-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;cursor:pointer;font-size:14px}
+.book-link-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:14px;background:var(--primary-dim);color:var(--primary);font:600 13px var(--font);border:none;cursor:pointer}
 
 /* ============================================================
    CHECKBOX ROWS
@@ -377,12 +488,12 @@ input,select,textarea,button{font-family:var(--font)}
 /* Polls */
 .poll-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .poll-card:active{background:var(--surface-2)}
-.poll-card-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:6px}
+.poll-card-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:6px}
 .poll-card-type.date{background:var(--accent-dim);color:var(--accent)}
 .poll-card-type.general{background:var(--primary-dim);color:var(--primary)}
 .poll-card-title{font-size:15px;font-weight:600}
-.poll-card-meta{font-size:12px;color:var(--text-dim);margin-top:2px}
-.poll-locked{font-size:11px;padding:3px 10px;border-radius:8px;background:var(--success-dim);color:var(--success);font-weight:600;display:inline-block;margin-top:6px}
+.poll-card-meta{font-size:13px;color:var(--text-dim);margin-top:2px}
+.poll-locked{font-size:12px;padding:3px 10px;border-radius:8px;background:var(--success-dim);color:var(--success);font-weight:600;display:inline-block;margin-top:6px}
 
 /* Doodle grid */
 .doodle-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
@@ -422,12 +533,15 @@ input,select,textarea,button{font-family:var(--font)}
 .wheel-preset-meta{font-size:12px;color:var(--text-dim)}
 
 /* Quick add bar */
-.quick-add{padding:8px 12px}
-.quick-add-input{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:15px;outline:none;transition:border-color .15s}
+.quick-add{padding:8px 0 0}
+.quick-add-wrap{position:relative}
+.quick-add-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-faint);pointer-events:none}
+.quick-add-input{width:100%;padding:13px 14px 13px 40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:16px;outline:none;transition:border-color .15s}
 .quick-add-input:focus{border-color:var(--primary)}
 .quick-add-input::placeholder{color:var(--text-faint)}
-.quick-parse{font-size:12px;color:var(--accent);padding:6px 4px 0;min-height:20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.quick-parse-chip{background:var(--accent-dim);color:var(--accent);padding:2px 8px;border-radius:8px;font-weight:600}
+.quick-parse{font-size:12px;color:var(--accent);padding:6px 4px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.quick-parse:empty{display:none}
+.quick-parse-chip{background:var(--accent-dim);color:var(--accent);padding:3px 9px;border-radius:9px;font-weight:600}
 .quick-actions{display:flex;gap:6px;margin-top:8px}
 
 /* Date chips */
@@ -447,17 +561,8 @@ input,select,textarea,button{font-family:var(--font)}
 .collapse-body{display:none}
 .collapse-body.open{display:block}
 
-/* Up next */
-.upnext{padding:8px 12px 0}
-.upnext-head{font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;padding:0 2px}
-.upnext-card{display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.upnext-card:active{background:var(--surface-2)}
-.upnext-when{font-size:11px;font-weight:700;color:var(--primary);min-width:52px;flex-shrink:0}
-.upnext-title{font-size:14px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.upnext-time{font-size:12px;color:var(--text-dim);flex-shrink:0}
-
 /* Swipe to delete */
-.ev-swipe{position:relative;overflow:hidden;border-radius:var(--radius);margin-bottom:6px}
+.ev-swipe{position:relative;overflow:hidden;border-radius:var(--radius);margin-bottom:8px;border:1px solid var(--border)}
 .ev-swipe-bg{position:absolute;inset:0;background:var(--danger);display:flex;align-items:center;justify-content:flex-end;padding-right:20px;color:#fff;font-weight:700;font-size:14px}
 .ev-swipe-fg{position:relative;transition:transform .2s;background:var(--surface)}
 .ev-swipe-fg.swiping{transition:none}
@@ -474,9 +579,10 @@ input,select,textarea,button{font-family:var(--font)}
 .emoji-btn.active{background:var(--primary-dim);border-color:var(--primary)}
 
 /* Search */
-.search-bar{padding:8px 12px;display:none}
-.search-bar.show{display:block}
-.search-input{width:100%;padding:11px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:15px;outline:none}
+.search-bar{padding:0 12px 10px;display:none;gap:6px;align-items:center}
+.search-bar.show{display:flex}
+.search-input{flex:1;min-width:0;padding:11px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:16px;outline:none}
+.search-input:focus{border-color:var(--primary)}
 
 /* Repeat pills */
 .repeat-pills{display:flex;gap:6px;flex-wrap:wrap}
@@ -484,7 +590,7 @@ input,select,textarea,button{font-family:var(--font)}
 .repeat-pill.active{background:var(--primary);border-color:var(--primary);color:#fff}
 
 /* Toast */
-.toast{position:fixed;bottom:calc(80px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface-3);color:var(--text);padding:11px 18px;border-radius:22px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:all .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap}
+.toast{position:fixed;bottom:calc(150px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface-3);color:var(--text);padding:11px 18px;border-radius:22px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:all .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Inline event wheel */
@@ -530,9 +636,9 @@ input,select,textarea,button{font-family:var(--font)}
 
 /* Unread chat indicators */
 .tab-btn{position:relative}
-.tab-badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--danger);color:#fff;font:700 10px var(--font);display:flex;align-items:center;justify-content:center;line-height:1}
-#header-unread{color:var(--danger);border-color:var(--danger)}
-.header-unread-count{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--danger);color:#fff;font:700 10px var(--font);display:flex;align-items:center;justify-content:center;line-height:1;border:2px solid var(--surface)}
+.tab-badge{position:absolute;top:3px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--danger);color:#fff;font:700 10px var(--font);display:flex;align-items:center;justify-content:center;line-height:1;border:2px solid var(--surface)}
+#header-unread{position:relative}
+.header-unread-count{position:absolute;top:0;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--danger);color:#fff;font:700 10px var(--font);display:flex;align-items:center;justify-content:center;line-height:1;border:2px solid var(--bg)}
 .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--danger);flex-shrink:0;animation:unreadPulse 2s ease-in-out infinite}
 @keyframes unreadPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
 .unread-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--danger-dim);color:var(--danger)}
@@ -569,10 +675,13 @@ input,select,textarea,button{font-family:var(--font)}
 .month-ev.span-end{border-radius:0 3px 3px 0}
 .week-day-dot.multi{width:14px;border-radius:3px}
 
-/* Section tabs inside plans screen */
-.section-tabs{display:flex;gap:2px;padding:0 12px 8px;background:var(--bg)}
-.section-tab{padding:6px 14px;border:none;border-radius:8px;background:none;color:var(--text-faint);font:500 13px var(--font);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
-.section-tab.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* Event detail */
+.detail-head{padding:4px 16px 14px;border-bottom:1px solid var(--border)}
+.detail-kind{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint)}
+.detail-name{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-top:2px;word-break:break-word}
+.detail-line{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px}
+.detail-line .dl-icon{width:20px;text-align:center;flex-shrink:0;opacity:.85}
+.detail-line .dl-sub{font-size:13px;color:var(--text-dim)}
 
 .loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-dim);font-size:14px;padding:24px;text-align:center}
 .spinner{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin-right:10px}
@@ -664,152 +773,120 @@ input,select,textarea,button{font-family:var(--font)}
      ============================================================ -->
 <div id="app" class="app hidden">
   <header class="app-header">
-    <div class="app-title">CMAS <span>Social</span></div>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="btn-icon hidden" id="header-unread" onclick="openUnreadPanel()" title="New messages" style="position:relative">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span class="header-unread-count" id="header-unread-count"></span>
+    <div class="app-title" id="app-title">Calendar</div>
+    <div class="header-actions">
+      <button class="online-pill hidden" id="online-pill" onclick="switchTab('crew')" title="Who's online"><span class="online-dot"></span><span id="online-count"></span></button>
+      <button class="btn-icon btn-ghost" id="header-unread" onclick="openUnreadPanel()" title="What's new" aria-label="What's new">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="header-unread-count hidden" id="header-unread-count"></span>
       </button>
-      <div class="view-toggle" id="cal-view-toggle">
-        <button class="view-toggle-btn active" data-view="week" onclick="setCalView('week')">Week</button>
-        <button class="view-toggle-btn" data-view="month" onclick="setCalView('month')">Month</button>
-      </div>
-      <button class="btn-icon" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-      <button class="header-avatar" id="header-avatar" onclick="openProfile()" title="Edit profile"></button>
+      <button class="header-avatar" id="header-avatar" onclick="openSettings()" title="You and settings" aria-label="You and settings"></button>
     </div>
   </header>
 
-  <div id="online-bar" class="online-bar">
-    <div class="online-dot"></div>
-    <span>Online:</span>
-    <div id="online-names" style="display:flex;gap:3px;flex-wrap:wrap"></div>
-  </div>
-
   <div class="app-content" id="app-content">
-    <!-- Calendar (Week + Month) -->
+    <!-- Calendar -->
     <div id="screen-calendar" class="screen active">
-      <!-- Week view -->
-      <div id="week-view">
-        <div class="week-header">
-          <button class="btn-icon" onclick="weekPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <div class="week-label" id="week-label"></div>
-          <div class="week-nav">
-            <button class="btn-icon" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
-            <button class="btn btn-sm btn-secondary" onclick="weekToday()">Today</button>
-            <button class="btn-icon" onclick="weekNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      <div class="toolbar">
+        <button class="btn-icon btn-ghost btn-sm-icon" onclick="calPrev()" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="toolbar-label" id="cal-label" onclick="toggleCalView()" aria-label="Switch week or month"><span id="cal-label-text"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="btn-icon btn-ghost btn-sm-icon" onclick="calNext()" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        <span class="toolbar-spacer"></span>
+        <button class="btn-icon btn-ghost btn-sm-icon" onclick="toggleSearch()" aria-label="Search events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+        <button class="btn btn-sm btn-secondary" onclick="calToday()">Today</button>
+      </div>
+      <div class="search-bar" id="search-bar">
+        <input class="search-input" id="search-input" placeholder="Search events" oninput="renderSearch()">
+        <button class="btn btn-sm btn-secondary" onclick="toggleSearch()">Cancel</button>
+      </div>
+      <div class="screen-scroll" id="cal-scroll">
+        <div id="search-results" class="hidden"></div>
+        <div id="cal-normal">
+          <div id="week-view"><div class="week-strip" id="week-strip"></div></div>
+          <div id="month-view" class="hidden">
+            <div class="month-weekdays" id="month-weekdays"></div>
+            <div class="month-grid" id="month-grid"></div>
           </div>
-        </div>
-        <div class="search-bar" id="search-bar">
-          <input class="search-input" id="search-input" placeholder="Search events..." oninput="renderSearch()">
-        </div>
-        <div id="search-results" class="hidden" style="padding:0 12px 80px"></div>
-        <div id="week-normal">
-          <div class="week-strip" id="week-strip"></div>
           <div class="quick-add">
-            <input class="quick-add-input" id="quick-add" placeholder="Beers Friday 7pm at The Grand" oninput="onQuickAddInput()" onkeydown="if(event.key==='Enter')submitQuickAdd()">
+            <div class="quick-add-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <input class="quick-add-input" id="quick-add" placeholder="Quick add: Beers Fri 7pm at The Grand" enterkeyhint="done" oninput="onQuickAddInput()" onkeydown="if(event.key==='Enter')submitQuickAdd()">
+            </div>
             <div class="quick-parse" id="quick-parse"></div>
           </div>
-          <div id="upnext" class="upnext"></div>
-          <div class="day-header" id="selected-day-label"></div>
-          <div class="day-events" id="day-events"></div>
+          <div id="agenda"></div>
         </div>
       </div>
-      <!-- Month view -->
-      <div id="month-view" class="hidden">
-        <div class="week-header">
-          <button class="btn-icon" onclick="monthPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <div class="week-label" id="month-label"></div>
-          <div class="week-nav">
-            <button class="btn btn-sm btn-secondary" onclick="monthToday()">Today</button>
-            <button class="btn-icon" onclick="monthNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+
+    <!-- Who's free -->
+    <div id="screen-avail" class="screen">
+      <div class="toolbar">
+        <button class="btn-icon btn-ghost btn-sm-icon" onclick="availPrev()" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="toolbar-label static" id="avail-label"></div>
+        <button class="btn-icon btn-ghost btn-sm-icon" onclick="availNext()" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        <span class="toolbar-spacer"></span>
+        <div class="seg" id="avail-view-toggle">
+          <button class="seg-btn active" data-av="heat" onclick="setAvailView('heat')">Month</button>
+          <button class="seg-btn" data-av="grid" onclick="setAvailView('grid')">Week</button>
+        </div>
+      </div>
+      <div class="screen-scroll">
+        <div id="avail-heat">
+          <div class="month-weekdays" id="avail-weekdays"></div>
+          <div class="heat-grid" id="heat-grid"></div>
+          <div class="heat-legend" id="heat-legend"></div>
+          <div style="text-align:center;font-size:12px;color:var(--text-faint);margin-top:2px">Tap a day to see who's free</div>
+        </div>
+        <div id="avail-gridview" class="hidden">
+          <div class="grid-nav" id="grid-nav"></div>
+          <div class="grid-wrap"><div id="people-grid"></div></div>
+          <div class="grid-legend">
+            <span><i class="gl" style="background:var(--free)"></i>Free</span>
+            <span><i class="gl" style="background:var(--part)"></i>Part day</span>
+            <span><i class="gl" style="background:var(--busy)"></i>Busy</span>
+            <span><i class="gl" style="background:var(--awayc)"></i>Away</span>
           </div>
         </div>
-        <div class="month-weekdays" id="month-weekdays"></div>
-        <div class="month-grid" id="month-grid"></div>
-        <div class="day-header" id="month-day-label"></div>
-        <div class="day-events" id="month-day-events" style="max-height:30vh"></div>
-      </div>
-    </div>
-
-    <!-- Availability -->
-    <div id="screen-avail" class="screen">
-      <div class="week-header">
-        <button class="btn-icon" onclick="availPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div class="week-label" id="avail-label"></div>
-        <div class="week-nav">
-          <button class="btn btn-sm btn-secondary" onclick="availToday()">Today</button>
-          <button class="btn-icon" onclick="availNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-        </div>
-      </div>
-      <div class="avail-controls">
-        <div class="view-toggle" id="avail-view-toggle">
-          <button class="view-toggle-btn active" data-av="heat" onclick="setAvailView('heat')">Heatmap</button>
-          <button class="view-toggle-btn" data-av="grid" onclick="setAvailView('grid')">Grid</button>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-sm btn-secondary" onclick="openAwayPanel()">My away</button>
-          <button class="btn btn-sm btn-primary" onclick="openNewEvent('away')">I'm away</button>
-        </div>
-      </div>
-
-      <div id="avail-heat" style="flex:1;overflow-y:auto;padding-bottom:80px">
-        <div class="month-weekdays" id="avail-weekdays"></div>
-        <div class="heat-grid" id="heat-grid"></div>
-        <div class="heat-legend" id="heat-legend"></div>
-      </div>
-
-      <div id="avail-gridview" class="hidden" style="flex:1;overflow-y:auto;padding-bottom:80px">
-        <div class="grid-nav" id="grid-nav"></div>
-        <div class="grid-wrap"><div id="people-grid"></div></div>
-        <div class="grid-legend">
-          <span><i class="gl" style="background:var(--free)"></i>Free</span>
-          <span><i class="gl" style="background:var(--part)"></i>Part day</span>
-          <span><i class="gl" style="background:var(--busy)"></i>Busy</span>
-          <span><i class="gl" style="background:var(--awayc)"></i>Away</span>
+        <div class="section">
+          <div class="section-head">
+            <span class="section-title">My away time</span>
+            <button class="btn btn-sm btn-primary" onclick="openNewEvent('away')">+ I'm away</button>
+          </div>
+          <div id="my-away-list"></div>
+          <button class="link-btn" onclick="openAwayPanel()">Turn an event into away time</button>
         </div>
       </div>
     </div>
 
-    <!-- Plans / Polls / Wheel -->
+    <!-- Plans / Polls / Wheels -->
     <div id="screen-plans" class="screen">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px">
-        <div style="font-size:17px;font-weight:600">Plans</div>
-        <div style="display:flex;gap:4px">
-          <button class="btn btn-sm btn-secondary" id="plans-add-poll" onclick="openNewPoll()">+ Poll</button>
-          <button class="btn btn-sm btn-primary" onclick="openNewEvent('plan')">+ Plan</button>
+      <div class="toolbar">
+        <div class="seg seg-full" id="plan-seg">
+          <button class="seg-btn active" data-section="plans" onclick="switchPlanSection('plans')">Plans<span class="section-badge hidden" id="plans-badge"></span></button>
+          <button class="seg-btn" data-section="polls" onclick="switchPlanSection('polls')">Polls<span class="section-badge hidden" id="polls-badge"></span></button>
+          <button class="seg-btn" data-section="wheel" onclick="switchPlanSection('wheel')">Wheels</button>
         </div>
       </div>
-      <div class="section-tabs">
-        <button class="section-tab active" data-section="plans" onclick="switchPlanSection('plans')">Plans<span class="section-badge hidden" id="plans-badge"></span></button>
-        <button class="section-tab" data-section="polls" onclick="switchPlanSection('polls')">Polls<span class="section-badge hidden" id="polls-badge"></span></button>
-        <button class="section-tab" data-section="wheel" onclick="switchPlanSection('wheel')">Wheel</button>
-      </div>
-      <div id="plans-section-plans" style="flex:1;overflow-y:auto;padding:0 12px 80px">
-        <div class="view-toggle" style="margin-bottom:10px">
-          <button class="view-toggle-btn active" data-when="upcoming" onclick="setPlanWhen('upcoming')">Upcoming</button>
-          <button class="view-toggle-btn" data-when="past" onclick="setPlanWhen('past')">Past</button>
-        </div>
-        <div id="plans-list"></div>
-      </div>
-      <div id="plans-section-polls" class="hidden" style="flex:1;overflow-y:auto;padding:0 12px 80px">
-        <div id="polls-list"></div>
-      </div>
-      <div id="plans-section-wheel" class="hidden" style="flex:1;overflow-y:auto;padding:0 12px 80px">
-        <div id="wheel-section"></div>
+      <div class="screen-scroll">
+        <div id="plans-section-plans"><div id="plans-list"></div></div>
+        <div id="plans-section-polls" class="hidden"><div id="polls-list"></div></div>
+        <div id="plans-section-wheel" class="hidden"><div id="wheel-section"></div></div>
       </div>
     </div>
 
-    <!-- Groups -->
-    <div id="screen-groups" class="screen">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px">
-        <div style="font-size:17px;font-weight:600">Groups</div>
-        <button class="btn btn-sm btn-primary" onclick="openNewGroup()">+ New Group</button>
-      </div>
-      <div id="groups-list" style="flex:1;overflow-y:auto;padding:0 12px 80px"></div>
+    <!-- Book club -->
+    <div id="screen-books" class="screen">
+      <div class="screen-scroll" id="books-body"></div>
+    </div>
+
+    <!-- Crew -->
+    <div id="screen-crew" class="screen">
+      <div class="screen-scroll" id="crew-body"></div>
     </div>
   </div>
 
-  <button class="fab" id="fab" onclick="openNewEvent()">+</button>
+  <button class="fab" id="fab" onclick="fabAction()" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
 
   <nav class="tab-bar">
     <button class="tab-btn active" data-tab="calendar" onclick="switchTab('calendar')">
@@ -817,16 +894,22 @@ input,select,textarea,button{font-family:var(--font)}
       Calendar
     </button>
     <button class="tab-btn" data-tab="avail" onclick="switchTab('avail')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></svg>
       Free
     </button>
     <button class="tab-btn" data-tab="plans" onclick="switchTab('plans')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       Plans
+      <span class="tab-badge hidden" id="tab-badge-plans"></span>
     </button>
-    <button class="tab-btn" data-tab="groups" onclick="switchTab('groups')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      Groups
+    <button class="tab-btn" data-tab="books" onclick="switchTab('books')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+      Books
+      <span class="tab-badge hidden" id="tab-badge-books"></span>
+    </button>
+    <button class="tab-btn" data-tab="crew" onclick="switchTab('crew')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Crew
     </button>
   </nav>
 </div>
@@ -845,6 +928,7 @@ input,select,textarea,button{font-family:var(--font)}
     <div class="panel-scroll">
       <input type="hidden" id="ev-id">
       <input type="hidden" id="ev-away-id">
+      <input type="hidden" id="ev-book-id">
 
       <div class="mode-switch" id="ev-mode-switch">
         <button class="mode-btn active" data-mode="event" onclick="setEventMode('event')">
@@ -859,12 +943,7 @@ input,select,textarea,button{font-family:var(--font)}
       </div>
       <div class="mode-hint" id="ev-mode-hint"></div>
 
-      <div class="field"><label id="ev-title-label">What</label><input id="ev-title" placeholder="What's happening?" autocomplete="off"></div>
-
-      <div class="field" id="ev-emoji-field">
-        <label>Icon</label>
-        <div class="emoji-row" id="ev-emoji-row"></div>
-      </div>
+      <div class="field"><label id="ev-title-label">What</label><input id="ev-title" placeholder="What's happening?" autocomplete="off" oninput="onEvTitleInput()"></div>
 
       <div class="field">
         <label>When</label>
@@ -907,6 +986,10 @@ input,select,textarea,button{font-family:var(--font)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="collapse-body" id="ev-more-body">
+        <div class="field" id="ev-emoji-field">
+          <label>Icon <span style="text-transform:none;font-weight:400;color:var(--text-faint)">(picked from the title unless you choose)</span></label>
+          <div class="emoji-row" id="ev-emoji-row"></div>
+        </div>
         <div class="field"><label>Notes</label><textarea id="ev-desc" rows="2" placeholder="Details..."></textarea></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div class="field"><label>Group</label><select id="ev-group"></select></div>
@@ -931,24 +1014,23 @@ input,select,textarea,button{font-family:var(--font)}
   <div class="panel-backdrop" onclick="closePanel('panel-detail')"></div>
   <div class="panel-body" style="height:88vh;height:88dvh">
     <div class="panel-handle"></div>
-    <div class="panel-header">
-      <div class="panel-title" id="detail-title">Event</div>
+    <div class="panel-header" style="border-bottom:none;padding-bottom:4px">
+      <div class="panel-title" id="detail-title"></div>
       <div style="display:flex;gap:6px">
-        <button class="btn-icon" onclick="shareItem('e',detailId)" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-        <button class="btn btn-sm btn-secondary hidden" id="detail-away-btn" onclick="convertEventToAway(detailId)">→ Away</button>
-        <button class="btn-icon" id="detail-edit-btn" onclick="editFromDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+        <button class="btn-icon btn-ghost" onclick="shareItem('e',detailId)" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+        <button class="btn-icon btn-ghost" id="detail-edit-btn" onclick="editFromDetail()" title="Edit" aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
         <button class="btn-icon" onclick="closePanel('panel-detail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
     <div class="detail-scroll" id="detail-scroll">
-      <div id="detail-info" style="padding:12px 16px;border-bottom:1px solid var(--border)"></div>
+      <div id="detail-info" class="detail-head"></div>
       <div id="detail-rsvp" style="padding:0 16px;border-bottom:1px solid var(--border)"></div>
       <div id="detail-wheel" style="border-bottom:1px solid var(--border)"></div>
-      <div style="padding:8px 16px;font-size:12px;font-weight:700;color:var(--text-faint);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em">Chat</div>
+      <div class="sheet-heading">Chat</div>
       <div id="detail-chat" class="chat-area"></div>
     </div>
     <div class="chat-input-row">
-      <input id="chat-input" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat()">
+      <input id="chat-input" placeholder="Message…" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendChat()">
       <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
     </div>
   </div>
@@ -1074,16 +1156,11 @@ input,select,textarea,button{font-family:var(--font)}
   <div class="panel-body" style="max-height:88vh">
     <div class="panel-handle"></div>
     <div class="panel-header">
-      <div class="panel-title">When I'm away</div>
+      <div class="panel-title">Turn an event into away time</div>
       <button class="btn-icon" onclick="closePanel('panel-away')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="panel-scroll">
-      <p style="font-size:13px;color:var(--text-dim);margin-bottom:14px">These only show in the Free tab so everyone can see your availability. They don't appear as events.</p>
-      <button class="btn btn-primary btn-full" onclick="closePanel('panel-away');openNewEvent('away')" style="margin-bottom:18px">+ Mark yourself away</button>
-      <div class="settings-heading">Your away blocks</div>
-      <div id="away-list"></div>
-      <div style="margin-top:22px">
-        <div class="settings-heading">Convert an event</div>
+      <div>
         <p id="convert-label" style="font-size:12px;color:var(--text-faint);margin-bottom:8px">Made an event just to show you're unavailable? Move it across.</p>
         <div id="convert-list"></div>
       </div>
@@ -1118,7 +1195,7 @@ input,select,textarea,button{font-family:var(--font)}
   <div class="panel-body" style="max-height:80vh">
     <div class="panel-handle"></div>
     <div class="panel-header">
-      <div class="panel-title">New messages</div>
+      <div class="panel-title">What's new</div>
       <div style="display:flex;gap:6px">
         <button class="btn btn-sm btn-secondary" onclick="markAllRead()">Mark all read</button>
         <button class="btn-icon" onclick="closePanel('panel-unread')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -1267,10 +1344,6 @@ input,select,textarea,button{font-family:var(--font)}
         <div class="repeat-pills" id="s-retention-pills"></div>
         <p id="s-retention-note" style="font-size:12px;color:var(--text-faint);margin-top:8px"></p>
       </div>
-      <div class="settings-section" id="s-members-section">
-        <div class="settings-heading">Members <span id="s-member-count" style="font-weight:400;text-transform:none;letter-spacing:0"></span></div>
-        <div id="s-members-list"></div>
-      </div>
       <div class="settings-section">
         <div class="settings-heading">Notifications</div>
         <div class="settings-row"><span>Sound<div style="font-size:12px;color:var(--text-faint);font-weight:400">Chime for new messages and polls</div></span><button id="pref-sound" class="toggle" onclick="togglePref('sound')"></button></div>
@@ -1292,6 +1365,83 @@ input,select,textarea,button{font-family:var(--font)}
   </div>
 </div>
 
+
+<!-- ============================================================
+     PANEL: Suggest / edit a book
+     ============================================================ -->
+<div id="panel-book-edit" class="panel">
+  <div class="panel-backdrop" onclick="closePanel('panel-book-edit')"></div>
+  <div class="panel-body">
+    <div class="panel-handle"></div>
+    <div class="panel-header">
+      <div class="panel-title" id="book-edit-title">Suggest a book</div>
+    </div>
+    <div class="panel-scroll">
+      <input type="hidden" id="bk-id">
+      <div class="field" id="bk-search-field">
+        <label>Find it</label>
+        <input id="bk-search" type="search" placeholder="Search by title or author" autocomplete="off" enterkeyhint="search" oninput="onBookSearchInput()">
+        <div class="ol-hint" id="bk-search-hint">Fills in the details and cover for you. Searches Open Library.</div>
+        <div class="ol-results" id="bk-results"></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:12px">
+        <div id="bk-cover-preview"></div>
+        <div style="flex:1;min-width:0">
+          <div class="field"><label>Title</label><input id="bk-title" maxlength="200" autocomplete="off" oninput="renderBookCoverPreview()"></div>
+          <div class="field"><label>Author</label><input id="bk-author" maxlength="120" autocomplete="off"></div>
+        </div>
+      </div>
+      <input type="hidden" id="bk-cover">
+      <div class="field"><label>Pages <span style="text-transform:none;font-weight:400;color:var(--text-faint)">(optional)</span></label><input id="bk-pages" type="number" inputmode="numeric" min="1" max="20000"></div>
+      <div class="field"><label>Why this one? <span style="text-transform:none;font-weight:400;color:var(--text-faint)">(optional)</span></label><textarea id="bk-blurb" rows="3" maxlength="2000" placeholder="Sell it to the group"></textarea></div>
+      <div id="bk-err" class="gate-err"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary btn-full" id="bk-save-btn" onclick="saveBook()">Add to the list</button>
+        <button id="bk-delete-btn" class="btn btn-danger btn-sm hidden" onclick="deleteBook()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PANEL: Book detail + discussion
+     ============================================================ -->
+<div id="panel-book" class="panel">
+  <div class="panel-backdrop" onclick="closePanel('panel-book')"></div>
+  <div class="panel-body" style="height:90vh;height:90dvh">
+    <div class="panel-handle"></div>
+    <div class="panel-header" style="border-bottom:none;padding-bottom:4px">
+      <div class="panel-title" id="book-panel-title"></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn-icon btn-ghost" onclick="shareItem('b',activeBookId)" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+        <button class="btn-icon btn-ghost" id="book-edit-btn" onclick="editBook(activeBookId)" title="Edit" aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="detail-scroll" id="book-scroll">
+      <div id="book-info"></div>
+      <div class="sheet-heading">Discussion</div>
+      <div id="book-chat" class="chat-area"></div>
+    </div>
+    <div class="chat-input-row">
+      <input id="book-chat-input" placeholder="Say something about the book…" enterkeyhint="send" maxlength="2000" onkeydown="if(event.key==='Enter')sendBookChat()">
+      <button class="btn btn-primary btn-sm" onclick="sendBookChat()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PANEL: Member (admin actions)
+     ============================================================ -->
+<div id="panel-member" class="panel">
+  <div class="panel-backdrop" onclick="closePanel('panel-member')"></div>
+  <div class="panel-body">
+    <div class="panel-handle"></div>
+    <div class="panel-header">
+      <div class="panel-title" id="member-title">Member</div>
+    </div>
+    <div class="panel-scroll" id="member-body"></div>
+  </div>
+</div>
 
 <!-- ============================================================
      PANEL: Recovery Code Display (after reset)
@@ -1351,7 +1501,7 @@ let pendingDeepLink=null;
 function captureDeepLink(){
   const h=(location.hash||'').replace(/^#/,'');
   if(!h)return;
-  const m=h.match(/^([ep])=(.+)$/);
+  const m=h.match(/^([epb])=(.+)$/);
   if(m)pendingDeepLink={type:m[1],id:decodeURIComponent(m[2])};
   // Tidy the URL so a refresh doesn't keep reopening it
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
@@ -1363,7 +1513,7 @@ async function applyDeepLink(){
   pendingDeepLink=null;
   // Wait for the data rather than guessing how long it takes to arrive; a
   // fixed delay said "no longer exists" to anyone on a slow connection
-  try{ await db.ref(type==='e'?'events':'polls').once('value'); }catch(e){}
+  try{ await db.ref(type==='e'?'events':type==='b'?'books':'polls').once('value'); }catch(e){}
   setTimeout(()=>{
     if(type==='e'){
       const ev=events[id];
@@ -1372,6 +1522,10 @@ async function applyDeepLink(){
       viewWeekStart=getWeekStart(parseDate(ev.date));
       switchTab('calendar');
       openDetail(id);
+    } else if(type==='b'){
+      if(!books[id]){toast('That book is no longer on the list');return;}
+      switchTab('books');
+      openBook(id);
     } else if(type==='p'){
       if(!polls[id]){toast('That poll no longer exists');return;}
       switchTab('plans');
@@ -1394,6 +1548,10 @@ async function shareItem(type,id){
     title=ev.title;
     text=ev.title+' — '+d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})
         +(ev.time?' at '+ev.time:'')+(ev.location?' · '+ev.location:'');
+  } else if(type==='b'){
+    const b=books[id];if(!b)return;
+    title=b.title;
+    text='Book club: '+b.title+(b.author?' by '+b.author:'');
   } else {
     const p=polls[id];if(!p)return;
     title=p.title;
@@ -1852,7 +2010,7 @@ const MSHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
    STATE
    ============================================================== */
 let db, me, appCfg, authUid=null;
-let users={}, events={}, groups={}, polls={}, wheels={}, away={}, chatMsgs={};
+let users={}, events={}, groups={}, polls={}, wheels={}, away={}, chatMsgs={}, books={};
 let selDate=todayStr(), calView='week';
 let viewWeekStart=getWeekStart(new Date()), viewMonth=new Date().getMonth(), viewYear=new Date().getFullYear();
 let availMonth=new Date().getMonth(), availYear=new Date().getFullYear();
@@ -1908,6 +2066,19 @@ function cleanAway(a){
   a.part=oneOf(a.part,['all','am','pm'],'all');
   a.repeat=oneOf(a.repeat,REPEATS,'none');
   return a;
+}
+const BOOK_STATUSES=['suggested','reading','done'];
+const COVER_RE=/^https:\/\/covers\.openlibrary\.org\/b\/id\/\d+-[SML]\.jpg$/;
+function cleanBook(b){
+  b.status=oneOf(b.status,BOOK_STATUSES,'suggested');
+  b.cover=COVER_RE.test(b.cover||'')?b.cover:'';
+  b.title=String(b.title||'Untitled');
+  b.author=typeof b.author==='string'?b.author:'';
+  b.pages=Number.isFinite(b.pages)?b.pages:0;
+  ['votes','progress','ratings'].forEach(k=>{ if(!b[k]||typeof b[k]!=='object')b[k]={}; });
+  Object.keys(b.progress).forEach(n=>{ const v=+b.progress[n]; b.progress[n]=Number.isFinite(v)?Math.max(0,Math.min(100,v)):0; });
+  Object.keys(b.ratings).forEach(n=>{ const v=+b.ratings[n]; if(!(v>=1&&v<=5))delete b.ratings[n]; });
+  return b;
 }
 
 /* Firebase RTDB keys cannot contain . $ # [ ] / or control chars.
@@ -2284,6 +2455,7 @@ function startApp() {
     // from someone else never lights anything up until an unrelated repaint.
     renderUnreadBadges();
     if(detailId&&events[detailId])renderDetail(detailId);
+    if(activeBookId&&books[activeBookId])renderBookDetail(activeBookId);
     if(document.getElementById('panel-away').classList.contains('open'))renderConvertList();
   });
   db.ref('groups').on('value',s=>{
@@ -2325,7 +2497,33 @@ function startApp() {
   db.ref('away').on('value',s=>{
     away={};s.forEach(c=>{if(SAFE_KEY.test(c.key))away[c.key]=cleanAway({id:c.key,...c.val()});});
     renderAvail();
-    if(document.getElementById('panel-away').classList.contains('open'))renderAwayList();
+    renderAwayList();
+    if(activeTab==='crew')renderCrew();
+  });
+
+  let _booksPrimed=false;
+  db.ref('books').on('value',s=>{
+    const prevIds=new Set(Object.keys(books));
+    books={};s.forEach(c=>{if(SAFE_KEY.test(c.key))books[c.key]=cleanBook({id:c.key,...c.val()});});
+    if(localStorage.getItem('cmas-seenbooks')===null)markAllBooksSeen();
+    if(_booksPrimed){
+      const added=Object.values(books).filter(b=>!prevIds.has(b.id)&&b.addedBy!==me.name);
+      if(added.length){
+        chime('poll');
+        systemNotify(
+          added.length===1?added[0].addedBy+' suggested a book':added.length+' new book suggestions',
+          added.length===1?added[0].title:'',
+          'cmas-book'
+        );
+      }
+    }
+    _booksPrimed=true;
+    renderBooks();
+    renderUnreadBadges();
+    if(activeBookId){
+      if(books[activeBookId])renderBookDetail(activeBookId);
+      else closePanel('panel-book');
+    }
   });
 
   db.ref('config').on('value',s=>{
@@ -2338,6 +2536,7 @@ function startApp() {
   setupPresence();
   loadLastRead();
   attachChatMetaListener();
+  attachBookChatMetaListener();
   setAvailView(availView);
   renderAll();
   applyDeepLink();
@@ -2352,7 +2551,11 @@ function renderHeaderAvatar(){
   av.textContent=initials(me.name);
 }
 
-function renderAll(){ renderHeaderAvatar(); renderWeek(); renderMonth(); renderAvail(); renderPlans(); }
+function renderAll(){
+  renderHeaderAvatar(); renderCalendar(); renderAvail(); renderAwayList(); renderPlans();
+  if(activeTab==='books')renderBooks();
+  if(activeTab==='crew')renderCrew();
+}
 /* ==============================================================
    PRESENCE
    ============================================================== */
@@ -2369,27 +2572,50 @@ function setupPresence(){
   db.ref('.info/serverTimeOffset').on('value',s=>{_serverOffset=s.val()||0;});
   db.ref('presence').on('value',s=>{
     const now=Date.now()+_serverOffset, seen=new Set(), peers=[];
-    s.forEach(c=>{const p=c.val();if(p.name&&!seen.has(p.name)&&(now-(p.ts||0))<150000){seen.add(p.name);peers.push(p);}});
-    const bar=document.getElementById('online-bar'),names=document.getElementById('online-names');
-    if(peers.length<2){bar.classList.remove('show');return;}
-    bar.classList.add('show');
-    names.innerHTML='';
-    peers.forEach(p=>{const s=document.createElement('span');s.className='online-tag';s.style.background=p.color||'#555';s.textContent=p.name;names.appendChild(s);});
+    s.forEach(c=>{const p=c.val();if(p&&p.name&&!seen.has(p.name)&&(now-(p.ts||0))<150000){seen.add(p.name);peers.push(p);}});
+    onlinePeers=peers;
+    // Only worth showing when someone other than you is here
+    const others=peers.filter(p=>p.name!==me.name).length;
+    document.getElementById('online-pill').classList.toggle('hidden',others===0);
+    document.getElementById('online-count').textContent=others+' online';
+    if(activeTab==='crew')renderCrew();
   });
 }
+let onlinePeers=[];
 
 /* ==============================================================
    TABS
    ============================================================== */
+const TAB_TITLES={calendar:'Calendar',avail:"Who's free",plans:'Plans',books:'Book club',crew:'Crew'};
+
 function switchTab(tab){
+  if(!TAB_TITLES[tab])tab='calendar';
   activeTab=tab;
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+tab).classList.add('active');
-  document.getElementById('cal-view-toggle').classList.toggle('hidden',tab!=='calendar');
-  document.getElementById('fab').classList.toggle('hidden',tab==='groups'||tab==='avail');
+  document.getElementById('app-title').textContent=TAB_TITLES[tab];
+  updateFab();
   renderAll();
   renderUnreadBadges();
+}
+
+/* One add button, and it adds whatever the screen you're on is about */
+function updateFab(){
+  const fab=document.getElementById('fab');
+  const label={calendar:'New event',plans:{plans:'New plan',polls:'New poll',wheel:'New wheel'}[planSection],books:'Suggest a book'}[activeTab];
+  fab.classList.toggle('hidden',!label);
+  if(label){fab.setAttribute('aria-label',label);fab.title=label;}
+}
+function fabAction(){
+  buzz(8);
+  if(activeTab==='calendar')openNewEvent();
+  else if(activeTab==='books')openNewBook();
+  else if(activeTab==='plans'){
+    if(planSection==='polls')openNewPoll();
+    else if(planSection==='wheel')openNewWheel();
+    else openNewEvent('plan');
+  }
 }
 
 /* ==============================================================
@@ -2447,13 +2673,35 @@ function eventsByDate(){
 }
 
 /* ==============================================================
-   WEEK VIEW
+   CALENDAR: week strip or month grid on top, agenda underneath
    ============================================================== */
+let agendaDays=14;
+
+function renderCalendar(){
+  if(calView==='month')renderMonth();
+  else renderWeek();
+  renderAgenda();
+  onQuickAddInput();
+}
+
+function setCalLabel(txt){
+  document.getElementById('cal-label-text').textContent=txt;
+  document.getElementById('cal-label').classList.toggle('open',calView==='month');
+}
+
+function selectDay(key){
+  selDate=key;agendaDays=14;buzz(5);
+  renderCalendar();
+  const sc=document.getElementById('cal-scroll');
+  const ag=document.getElementById('agenda');
+  if(sc&&ag&&sc.scrollTop>ag.offsetTop)sc.scrollTop=Math.max(0,ag.offsetTop-80);
+}
+
 function renderWeek(){
-  const start = viewWeekStart;
-  const end = addDays(start,6);
-  document.getElementById('week-label').textContent =
-    start.getDate()+' '+MSHORT[start.getMonth()]+(start.getMonth()!==end.getMonth()?' - '+end.getDate()+' '+MSHORT[end.getMonth()]:' - '+end.getDate())+' '+end.getFullYear();
+  const start=viewWeekStart, end=addDays(start,6);
+  const sameMonth=start.getMonth()===end.getMonth();
+  setCalLabel(start.getDate()+(sameMonth?'':' '+MSHORT[start.getMonth()])+' – '+end.getDate()+' '+MSHORT[end.getMonth()]
+    +(end.getFullYear()!==new Date().getFullYear()?' '+end.getFullYear():''));
 
   const strip=document.getElementById('week-strip');
   const today=todayStr();
@@ -2467,16 +2715,10 @@ function renderWeek(){
     const count=(ebd[key]||[]).length;
     const hasMulti=(ebd[key]||[]).some(isMultiDay);
     col.innerHTML=`<div class="week-day-name">${WDAYS[i]}</div><div class="week-day-num">${d.getDate()}</div><div class="week-day-dot${count?' has-events':''}${hasMulti?' multi':''}"></div>`;
-    col.onclick=()=>{selDate=key;buzz(5);renderWeek();};
+    col.onclick=()=>selectDay(key);
     attachLongPress(col,()=>{buzz(25);openNewEvent(null,key);});
     strip.appendChild(col);
   }
-
-  const sd=parseDate(selDate);
-  document.getElementById('selected-day-label').textContent=sd.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
-  renderDayList('day-events',selDate);
-  renderUpNext();
-  onQuickAddInput();
 }
 
 /* Long press helper */
@@ -2490,13 +2732,11 @@ function attachLongPress(el,cb){
   el.addEventListener('contextmenu',e=>{e.preventDefault();cb();});
 }
 
-function weekPrev(){viewWeekStart=addDays(viewWeekStart,-7);renderWeek();}
-function weekNext(){viewWeekStart=addDays(viewWeekStart,7);renderWeek();}
-function weekToday(){viewWeekStart=getWeekStart(new Date());selDate=todayStr();renderWeek();}
+/* Moving a week moves the selected day with it, so the agenda follows */
+function weekPrev(){viewWeekStart=addDays(viewWeekStart,-7);selDate=dkOf(addDays(parseDate(selDate),-7));agendaDays=14;renderCalendar();}
+function weekNext(){viewWeekStart=addDays(viewWeekStart,7);selDate=dkOf(addDays(parseDate(selDate),7));agendaDays=14;renderCalendar();}
+function dkOf(d){ return dk(d.getFullYear(),d.getMonth(),d.getDate()); }
 
-/* ==============================================================
-   MONTH VIEW
-   ============================================================== */
 function getMonthDays(y,m){
   const first=new Date(y,m,1);let sd=first.getDay()-1;if(sd<0)sd=6;
   const dim=new Date(y,m+1,0).getDate(), prev=new Date(y,m,0).getDate();
@@ -2509,7 +2749,7 @@ function getMonthDays(y,m){
 }
 
 function renderMonth(){
-  document.getElementById('month-label').textContent=MNAMES[viewMonth]+' '+viewYear;
+  setCalLabel(MNAMES[viewMonth]+(viewYear!==new Date().getFullYear()?' '+viewYear:''));
   document.getElementById('month-weekdays').innerHTML=WDAYS.map(d=>`<div class="month-weekday">${d}</div>`).join('');
   const grid=document.getElementById('month-grid');
   const days=getMonthDays(viewYear,viewMonth);
@@ -2543,32 +2783,117 @@ function renderMonth(){
       html+='</div>';
     }
     cell.innerHTML=html;
-    cell.onclick=()=>{selDate=key;buzz(5);renderMonth();renderMonthDay();};
+    cell.onclick=()=>selectDay(key);
     attachLongPress(cell,()=>{buzz(25);openNewEvent(null,key);});
     grid.appendChild(cell);
   });
-  renderMonthDay();
 }
 
-function renderMonthDay(){
-  const sd=parseDate(selDate);
-  document.getElementById('month-day-label').textContent=sd.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
-  renderDayList('month-day-events',selDate);
+/* Changing month selects its first day, or today when it's this month */
+function monthShift(n){
+  viewMonth+=n;
+  if(viewMonth<0){viewMonth=11;viewYear--;}
+  if(viewMonth>11){viewMonth=0;viewYear++;}
+  const now=new Date();
+  selDate=(viewMonth===now.getMonth()&&viewYear===now.getFullYear())?todayStr():dk(viewYear,viewMonth,1);
+  agendaDays=14;
+  renderCalendar();
 }
+function monthPrev(){monthShift(-1);}
+function monthNext(){monthShift(1);}
 
-function monthPrev(){viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}renderMonth();}
-function monthNext(){viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}renderMonth();}
-function monthToday(){viewMonth=new Date().getMonth();viewYear=new Date().getFullYear();selDate=todayStr();renderMonth();}
+function calPrev(){buzz(5);calView==='month'?monthPrev():weekPrev();}
+function calNext(){buzz(5);calView==='month'?monthNext():weekNext();}
+function calToday(){
+  buzz(5);
+  const now=new Date();
+  selDate=todayStr();agendaDays=14;
+  viewWeekStart=getWeekStart(now);viewMonth=now.getMonth();viewYear=now.getFullYear();
+  renderCalendar();
+  const sc=document.getElementById('cal-scroll');if(sc)sc.scrollTop=0;
+}
 
 function setCalView(v){
   calView=v;
-  document.querySelectorAll('.view-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  const sd=parseDate(selDate);
+  if(v==='month'){viewMonth=sd.getMonth();viewYear=sd.getFullYear();}
+  else viewWeekStart=getWeekStart(sd);
   document.getElementById('week-view').classList.toggle('hidden',v!=='week');
   document.getElementById('month-view').classList.toggle('hidden',v!=='month');
+  renderCalendar();
+}
+function toggleCalView(){ buzz(5); setCalView(calView==='week'?'month':'week'); }
+
+function relDayName(key){
+  const t=parseDate(todayStr());
+  const diff=Math.round((parseDate(key)-t)/86400000);
+  if(diff===0)return 'Today';
+  if(diff===1)return 'Tomorrow';
+  if(diff===-1)return 'Yesterday';
+  return parseDate(key).toLocaleDateString('en-AU',{weekday:'long'});
+}
+
+function sortDayEvents(list){
+  return list.sort((a,b)=>{
+    // Multi-day / all-day first, then by time
+    const am=isMultiDay(a)?0:1, bm=isMultiDay(b)?0:1;
+    if(am!==bm)return am-bm;
+    return (a.time||'').localeCompare(b.time||'');
+  });
+}
+
+/* Every day from the selected one that has something on, so you see what's
+   coming without tapping through each day. A multi-day event is listed once,
+   on the first day it shows up. */
+function renderAgenda(){
+  const c=document.getElementById('agenda');if(!c)return;
+  const start=selDate, startD=parseDate(start);
+  const endKey=dkOf(addDays(startD,agendaDays-1));
+  const byDay={};
+  visibleEvents().forEach(ev=>{
+    const last=isMultiDay(ev)?ev.endDate:ev.date;
+    if(last<start||ev.date>endKey)return;
+    const k=ev.date>=start?ev.date:start;
+    (byDay[k]=byDay[k]||[]).push(ev);
+  });
+  const thisYear=new Date().getFullYear();
+  c.innerHTML='';
+  let shown=0;
+  for(let i=0;i<agendaDays;i++){
+    const d=addDays(startD,i);
+    const key=dkOf(d);
+    const evs=sortDayEvents(byDay[key]||[]);
+    if(!evs.length&&key!==start)continue;
+    const sec=document.createElement('div');sec.className='agenda-day';
+    const dateTxt=d.toLocaleDateString('en-AU',{day:'numeric',month:'long',...(d.getFullYear()!==thisYear?{year:'numeric'}:{})});
+    sec.innerHTML=`<div class="agenda-day-head"><span class="agenda-day-name">${relDayName(key)}</span><span class="agenda-day-date">${dateTxt}</span></div>`;
+    if(!evs.length){
+      sec.insertAdjacentHTML('beforeend',`<div class="agenda-day-empty"><span>Nothing on</span><button class="btn btn-sm btn-secondary" onclick="openNewEvent(null,'${key}')">+ Add</button></div>`);
+    } else {
+      evs.forEach(ev=>sec.appendChild(buildEventCard(ev,false,key)));
+    }
+    c.appendChild(sec);
+    shown+=evs.length;
+  }
+  const endTxt=parseDate(endKey).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+  c.insertAdjacentHTML('beforeend',
+    `<div style="text-align:center;margin-top:18px">
+      <div style="font-size:13px;color:var(--text-faint)">${shown?'Showing up to '+endTxt:'Nothing else on until '+endTxt}</div>
+      <button class="btn btn-sm btn-secondary" style="margin-top:8px" onclick="agendaDays+=28;renderAgenda()">Look further ahead</button>
+    </div>`);
+}
+
+/* "18:30" -> "6:30pm" */
+function fmtTime(t){
+  if(!/^\d{2}:\d{2}$/.test(t||''))return '';
+  let [h,m]=t.split(':').map(Number);
+  const ap=h>=12?'pm':'am';
+  h=h%12||12;
+  return h+(m?':'+String(m).padStart(2,'0'):'')+ap;
 }
 
 /* ==============================================================
-   DAY LIST (shared between views)
+   EVENT CARD (shared by the agenda, plans and search)
    ============================================================== */
 function buildEventCard(ev,showDate,onDate){
   const wrap=document.createElement('div');wrap.className='ev-swipe';
@@ -2576,18 +2901,21 @@ function buildEventCard(ev,showDate,onDate){
   const multi=isMultiDay(ev);
   const isPast=(ev.endDate||ev.date)<todayStr();
   let badges='';
-  // Only worth flagging in mixed lists (search, plans); the day view already shows the date
+  // Only worth flagging in mixed lists (search, plans); the agenda already shows the date
   if(isPast&&showDate)badges+='<span class="past-chip">Past</span>';
   if(multi&&onDate){
     const pos=spanPosition(ev,onDate);
     badges+=`<span class="span-badge">Day ${pos.n} of ${pos.total}</span>`;
   }
-  if(ev.type==='plan'&&ev.rsvps){
-    const v=Object.values(ev.rsvps);
+  if(ev.type==='plan'){
+    const v=ev.rsvps?Object.values(ev.rsvps):[];
     const g=v.filter(s=>s==='going').length,m=v.filter(s=>s==='maybe').length;
+    const mine=ev.rsvps&&ev.rsvps[me.name];
     if(g)badges+=`<span class="ev-badge" style="background:var(--success-dim);color:var(--success)">${g} going</span>`;
     if(m)badges+=`<span class="ev-badge" style="background:var(--warning-dim);color:var(--warning)">${m} maybe</span>`;
+    if(!mine&&!isPast)badges+=`<span class="ev-badge" style="background:var(--primary-dim);color:var(--primary)">RSVP?</span>`;
   }
+  if(ev.bookId&&books[ev.bookId])badges+=`<span class="ev-badge" style="background:var(--primary-dim);color:var(--primary)">📚 Book club</span>`;
   if(ev.repeat&&ev.repeat!=='none')badges+=`<span class="ev-badge" style="background:var(--surface-3);color:var(--text-dim)">🔁 ${ev.repeat}</span>`;
   if(ev.wheelResult&&ev.wheelResult.result)badges+=`<span class="ev-badge" style="background:var(--primary-dim);color:var(--primary)">🎡 ${esc(ev.wheelResult.result)}</span>`;
 
@@ -2606,32 +2934,19 @@ function buildEventCard(ev,showDate,onDate){
       const e=parseDate(ev.endDate);
       meta=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' → '+e.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
     } else {
-      meta=d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+(ev.time?' at '+ev.time:'');
+      meta=d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+(ev.time?' · '+fmtTime(ev.time):'');
     }
   } else {
-    meta=multi?'All day':(ev.time?ev.time:'All day');
+    meta=multi
+      ? 'Until '+parseDate(ev.endDate).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})
+      : (ev.time?fmtTime(ev.time):'All day');
   }
   if(ev.location)meta+=' · '+esc(ev.location);
+  if(ev.creator&&ev.creator!==me.name)meta+=` · <span style="color:${cr.color||'#888'}">${esc(ev.creator)}</span>`;
 
   wrap.innerHTML=`<div class="ev-swipe-bg">Delete</div><div class="ev-swipe-fg"><div class="ev-card${unread>0?' has-unread':''}${isPast?' is-past':''}" style="margin-bottom:0;border:none"><div class="ev-bar" style="background:${cr.color||'#888'}"></div><div class="ev-body"><div class="ev-title">${ev.emoji?ev.emoji+' ':''}${esc(ev.title)}</div><div class="ev-meta">${meta}</div>${badges?'<div class="ev-badges">'+badges+'</div>':''}</div>${unread>0?'<div class="unread-dot" style="align-self:center"></div>':''}</div></div>`;
   attachSwipe(wrap,ev.id);
   return wrap;
-}
-
-function renderDayList(containerId,dateKey){
-  const c=document.getElementById(containerId);
-  const evts=eventsOnDay(dateKey).sort((a,b)=>{
-    // Multi-day / all-day first, then by time
-    const am=isMultiDay(a)?0:1, bm=isMultiDay(b)?0:1;
-    if(am!==bm)return am-bm;
-    return (a.time||'').localeCompare(b.time||'');
-  });
-  if(!evts.length){
-    c.innerHTML=`<div class="day-empty">Nothing planned<br><button class="btn btn-sm btn-secondary" style="margin-top:10px" onclick="openNewEvent()">+ Add something</button></div>`;
-    return;
-  }
-  c.innerHTML='';
-  evts.forEach(ev=>c.appendChild(buildEventCard(ev,false,dateKey)));
 }
 
 /* ==============================================================
@@ -2729,7 +3044,7 @@ function freeCountOn(availMap,dateKey,userList){
 function setAvailView(v){
   availView=v;
   localStorage.setItem('cmas-availview',v);
-  document.querySelectorAll('#avail-view-toggle .view-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.av===v));
+  document.querySelectorAll('#avail-view-toggle .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.av===v));
   document.getElementById('avail-heat').classList.toggle('hidden',v!=='heat');
   document.getElementById('avail-gridview').classList.toggle('hidden',v!=='grid');
   renderAvail();
@@ -2916,7 +3231,6 @@ function planFromWho(){
 const PART_OPTS=[['All day','all'],['Morning','am'],['Afternoon','pm']];
 
 function openAwayPanel(){
-  renderAwayList();
   renderConvertList();
   openPanel('panel-away');
 }
@@ -3017,10 +3331,15 @@ async function deleteAway(id){
   toast('Removed');
 }
 
+/* Your away blocks that still matter: ongoing, upcoming or repeating */
 function renderAwayList(){
-  const c=document.getElementById('away-list');
-  const mine=Object.values(away).filter(a=>a.person===me.name).sort((a,b)=>a.date>b.date?1:-1);
-  if(!mine.length){c.innerHTML='<div class="day-empty" style="padding:20px">Nothing set</div>';return;}
+  const c=document.getElementById('my-away-list');
+  if(!c||!me)return;
+  const today=todayStr();
+  const mine=Object.values(away)
+    .filter(a=>a.person===me.name&&((a.repeat&&a.repeat!=='none')||(a.endDate&&a.endDate>a.date?a.endDate:a.date)>=today))
+    .sort((a,b)=>a.date>b.date?1:-1);
+  if(!mine.length){c.innerHTML='<div class="empty" style="padding:18px">You haven\'t marked any time away.</div>';return;}
   c.innerHTML='';
   mine.forEach(a=>{
     const row=document.createElement('div');row.className='away-item';
@@ -3029,7 +3348,7 @@ function renderAwayList(){
     if(a.repeat&&a.repeat!=='none')bits.push('🔁 '+a.repeat);
     if(a.reason)bits.push(esc(a.reason));
     if(a.convertedBy)bits.push('<span style="color:var(--text-faint)">set by '+esc(a.convertedBy)+'</span>');
-    row.innerHTML=`<div class="away-item-info"><div class="away-item-when">${awayLabel(a)}</div><div class="away-item-detail">${bits.join(' · ')||'All day'}</div></div><button class="btn btn-sm btn-secondary" onclick="editAwayInPanel('${a.id}')">Edit</button><button class="btn btn-sm btn-danger" onclick="deleteAway('${a.id}')">✕</button>`;
+    row.innerHTML=`<div class="away-item-info"><div class="away-item-when">${awayLabel(a)}</div><div class="away-item-detail">${bits.join(' · ')||'All day'}</div></div><button class="btn btn-sm btn-secondary" onclick="editAwayInPanel('${a.id}')">Edit</button><button class="btn btn-sm btn-danger" aria-label="Remove" onclick="deleteAway('${a.id}')">✕</button>`;
     c.appendChild(row);
   });
 }
@@ -3043,6 +3362,7 @@ let chatMeta={};          // eventId -> {count, lastTs, lastAuthor}
 let lastRead={};          // eventId -> timestamp we last viewed
 let seenPolls={};         // pollId -> timestamp we first saw it
 let seenPlans={};         // eventId -> timestamp we first saw it
+let seenBooks={};         // bookId -> timestamp we first saw it
 
 function loadLastRead(){
   try{ lastRead=JSON.parse(localStorage.getItem('cmas-lastread')||'{}'); }
@@ -3051,6 +3371,8 @@ function loadLastRead(){
   catch(e){ seenPolls={}; }
   try{ seenPlans=JSON.parse(localStorage.getItem('cmas-seenplans')||'{}'); }
   catch(e){ seenPlans={}; }
+  try{ seenBooks=JSON.parse(localStorage.getItem('cmas-seenbooks')||'{}'); }
+  catch(e){ seenBooks={}; }
 }
 function saveLastRead(){
   try{ localStorage.setItem('cmas-lastread',JSON.stringify(lastRead)); }catch(e){}
@@ -3129,7 +3451,7 @@ function unreadThreads(){
     .sort((a,b)=>(b.meta.lastTs||0)-(a.meta.lastTs||0));
 }
 
-function totalUnread(){ return unreadThreads().length + newPolls().length + newPlans().length; }
+function totalUnread(){ return unreadThreads().length + newPolls().length + newPlans().length + newBooks().length + unreadBookThreads().length; }
 
 function markRead(eventId){
   const m=chatMeta[eventId];
@@ -3146,9 +3468,13 @@ function markAllRead(){
     const m=chatMeta[x.ev.id];
     lastRead[x.ev.id]=Math.max(m&&m.lastTs?m.lastTs:0,Date.now());
   });
+  unreadBookThreads().forEach(x=>{
+    lastRead['b:'+x.book.id]=Math.max(x.meta.lastTs||0,Date.now());
+  });
   saveLastRead();
   markAllPollsSeen();
   markAllPlansSeen();
+  markAllBooksSeen();
   buzz();
   renderUnreadBadges();
   closePanel('panel-unread');
@@ -3158,13 +3484,35 @@ function openUnreadPanel(){
   const threads=unreadThreads();
   const fresh=newPolls();
   const plans=newPlans();
+  const nbooks=newBooks();
+  const bthreads=unreadBookThreads();
   const c=document.getElementById('unread-list');
-  if(!threads.length&&!fresh.length&&!plans.length){
-    c.innerHTML='<div class="day-empty">Nothing new right now</div>';
+  if(!threads.length&&!fresh.length&&!plans.length&&!nbooks.length&&!bthreads.length){
+    c.innerHTML='<div class="day-empty"><span class="empty-emoji">✨</span>You\'re all caught up</div>';
     openPanel('panel-unread');
     return;
   }
   c.innerHTML='';
+
+  if(nbooks.length||bthreads.length){
+    const h=document.createElement('div');
+    h.className='search-group';h.textContent='Book club';
+    c.appendChild(h);
+    nbooks.forEach(b=>{
+      const row=document.createElement('div');
+      row.className='away-item';row.style.cursor='pointer';
+      row.innerHTML=`<div class="unread-dot"></div><div class="away-item-info"><div class="away-item-when">📚 ${esc(b.title)}</div><div class="away-item-detail">Suggested by ${esc(b.addedBy||'')} · ${timeAgo(b.created)}</div></div>`;
+      row.onclick=()=>{closePanel('panel-unread');switchTab('books');openBook(b.id);};
+      c.appendChild(row);
+    });
+    bthreads.forEach(({book,n,meta})=>{
+      const row=document.createElement('div');
+      row.className='away-item';row.style.cursor='pointer';
+      row.innerHTML=`<div class="unread-dot"></div><div class="away-item-info"><div class="away-item-when">💬 ${esc(book.title)}</div><div class="away-item-detail"><span style="color:var(--danger);font-weight:600">${n} new</span> from ${esc(meta.newest)} · ${timeAgo(meta.lastTs)}</div></div>`;
+      row.onclick=()=>{closePanel('panel-unread');switchTab('books');openBook(book.id);};
+      c.appendChild(row);
+    });
+  }
 
   if(fresh.length){
     const h=document.createElement('div');
@@ -3275,30 +3623,20 @@ function attachChatMetaListener(){
 function renderUnreadBadges(){
   const n=totalUnread();
 
-  // Header button — always visible, whatever tab you're on
-  const hBtn=document.getElementById('header-unread');
-  const hCount=document.getElementById('header-unread-count');
-  if(hBtn&&hCount){
-    hBtn.classList.toggle('hidden',n===0);
-    hCount.textContent=n>9?'9+':String(n);
-  }
+  const setBadge=(el,count)=>{
+    if(!el)return;
+    el.textContent=count>9?'9+':String(count);
+    el.classList.toggle('hidden',count===0);
+  };
 
-  // Tab bar badge
-  let badge=document.getElementById('plans-unread');
-  const tab=document.querySelector('.tab-btn[data-tab="plans"]');
-  if(tab){
-    if(!badge){
-      badge=document.createElement('span');
-      badge.id='plans-unread';
-      badge.className='tab-badge';
-      tab.appendChild(badge);
-    }
-    // Only count what the Plans list can actually show, so the number never lies
-    const planUnread=unreadThreads().filter(x=>x.ev.type==='plan'&&(x.ev.endDate||x.ev.date)>=todayStr()).length
-                    +newPlans().length;
-    badge.textContent=planUnread>9?'9+':String(planUnread);
-    badge.classList.toggle('hidden',planUnread===0);
-  }
+  // Header bell — always there, whatever tab you're on; the count says if anything's new
+  setBadge(document.getElementById('header-unread-count'),n);
+
+  // Only count what the Plans screen can actually show, so the number never lies
+  const planUnread=unreadThreads().filter(x=>x.ev.type==='plan'&&(x.ev.endDate||x.ev.date)>=todayStr()).length
+                  +newPlans().length+newPolls().length;
+  setBadge(document.getElementById('tab-badge-plans'),planUnread);
+  setBadge(document.getElementById('tab-badge-books'),newBooks().length+unreadBookThreads().length);
 
   // Plans sub-tab badge
   const nb=document.getElementById('plans-badge');
@@ -3322,8 +3660,9 @@ function renderUnreadBadges(){
   // Cards carry their own badge, so redraw the lists.
   // Skip while a thread is open: the cards are hidden behind the panel anyway.
   if(document.getElementById('panel-detail').classList.contains('open'))return;
-  if(activeTab==='calendar')renderWeek();
+  if(activeTab==='calendar')renderCalendar();
   if(activeTab==='plans'){renderPlans();renderPolls();}
+  if(activeTab==='books'&&!document.getElementById('panel-book').classList.contains('open'))renderBooks();
 }
 
 /* ==============================================================
@@ -3417,37 +3756,37 @@ async function runRetentionSweep(){
 /* ==============================================================
    PLANS
    ============================================================== */
-let planWhen='upcoming';
-
-function setPlanWhen(w){
-  planWhen=w;buzz(5);
-  document.querySelectorAll('.view-toggle-btn[data-when]').forEach(b=>b.classList.toggle('active',b.dataset.when===w));
-  renderPlans();
-}
+let showPastPlans=false;
 
 function renderPlans(){
   const c=document.getElementById('plans-list');
   const today=todayStr();
   const all=visibleEvents().filter(e=>e.type==='plan');
+  const upcoming=all.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date>b.date?1:-1); // soonest first
+  const past=all.filter(e=>(e.endDate||e.date)<today).sort((a,b)=>a.date<b.date?1:-1);    // newest first
 
-  const plans=planWhen==='past'
-    ? all.filter(e=>(e.endDate||e.date)<today).sort((a,b)=>a.date<b.date?1:-1)   // newest first
-    : all.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date>b.date?1:-1); // soonest first
-
-  if(!plans.length){
-    c.innerHTML=planWhen==='past'
-      ? '<div class="day-empty">No past plans</div>'
-      : '<div class="day-empty">No upcoming plans</div>';
-    return;
-  }
   c.innerHTML='';
-  if(planWhen==='past'){
-    const note=document.createElement('div');
-    note.style.cssText='font-size:11px;color:var(--text-faint);padding:0 4px 8px';
-    note.textContent=retentionLabel();
-    c.appendChild(note);
+  if(!upcoming.length){
+    c.innerHTML=`<div class="empty"><span class="empty-emoji">🗓️</span>No plans coming up.<br>A plan is something people can RSVP to and chat about.<br><button class="btn btn-sm btn-primary" onclick="openNewEvent('plan')">+ Make a plan</button></div>`;
+  } else {
+    upcoming.forEach(ev=>c.appendChild(buildEventCard(ev,true)));
   }
-  plans.forEach(ev=>c.appendChild(buildEventCard(ev,true)));
+
+  if(past.length){
+    const t=document.createElement('button');
+    t.className='collapse-toggle'+(showPastPlans?' open':'');
+    t.style.marginTop='14px';
+    t.innerHTML=`<span>Past plans (${past.length})</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
+    t.onclick=()=>{showPastPlans=!showPastPlans;buzz(5);renderPlans();};
+    c.appendChild(t);
+    if(showPastPlans){
+      const note=document.createElement('div');
+      note.style.cssText='font-size:12px;color:var(--text-faint);padding:0 2px 8px';
+      note.textContent=retentionLabel();
+      c.appendChild(note);
+      past.forEach(ev=>c.appendChild(buildEventCard(ev,true)));
+    }
+  }
 }
 
 function retentionLabel(){
@@ -3460,18 +3799,7 @@ function retentionLabel(){
 /* ==============================================================
    GROUPS
    ============================================================== */
-function renderGroups(){
-  const c=document.getElementById('groups-list');
-  const gl=Object.values(groups);
-  if(!gl.length){c.innerHTML='<div class="day-empty">No groups yet</div>';return;}
-  c.innerHTML='';
-  gl.forEach(g=>{
-    const card=document.createElement('div');card.className='group-card';card.onclick=()=>openEditGroup(g.id);
-    let chips='';g.members.forEach(m=>{const u=users[m]||{};chips+=`<span class="member-chip" style="background:${u.color||'#555'}">${esc(m)}</span>`;});
-    card.innerHTML=`<div class="group-name">${esc(g.name)}</div><div class="group-meta">${g.members.length} member${g.members.length!==1?'s':''}</div><div class="group-members">${chips}</div>`;
-    c.appendChild(card);
-  });
-}
+function renderGroups(){ if(activeTab==='crew')renderCrew(); }
 
 function renderGroupOpts(){
   const sel=document.getElementById('ev-group');
@@ -3570,9 +3898,19 @@ function setEventMode(mode){
       : (isAway?'Mark Yourself Away':(mode==='plan'?'New Plan':'New Event'));
 }
 
+let evEmojiPicked=false;
+
+function onEvTitleInput(){
+  if(evEmojiPicked)return;
+  const em=guessEmoji(document.getElementById('ev-title').value);
+  if(em!==(document.getElementById('ev-emoji-row').dataset.selected||''))renderEmojiRow(em);
+}
+
 function openNewEvent(mode,forDate){
+  evEmojiPicked=false;
   document.getElementById('ev-id').value='';
   document.getElementById('ev-away-id').value='';
+  document.getElementById('ev-book-id').value='';
   document.getElementById('ev-title').value='';
   const d=forDate||selDate;
   document.getElementById('ev-date').value=d;
@@ -3705,7 +4043,9 @@ async function writeEvent(){
   if(!title){err.textContent='Give it a title';return;}
 
   const emoji=document.getElementById('ev-emoji-row').dataset.selected||'';
+  const bookId=document.getElementById('ev-book-id').value;
   const data={title,date,endDate,time:document.getElementById('ev-time').value,location:document.getElementById('ev-location').value.trim(),desc:document.getElementById('ev-desc').value.trim(),groupId:document.getElementById('ev-group').value,privacy:document.getElementById('ev-privacy').value,type:evMode,emoji,repeat,creator:me.name,updated:Date.now()};
+  if(bookId&&SAFE_KEY.test(bookId))data.bookId=bookId;
 
   if(existingAwayId){
     // Converting an away block into a real event
@@ -3857,35 +4197,38 @@ function attachChatListener(eventId){
 
 function renderDetail(eid){
   const ev=events[eid];if(!ev)return;
-  document.getElementById('detail-title').textContent=ev.title;
+  document.getElementById('detail-title').textContent='';
   const canManage=ev.creator===me.name||isAdmin();
   document.getElementById('detail-edit-btn').classList.toggle('hidden',!canManage);
-  document.getElementById('detail-away-btn').classList.toggle('hidden',!canManage);
   const d=parseDate(ev.date), cr=users[ev.creator]||{};
-  let html;
+  let when;
   if(isMultiDay(ev)){
     const e=parseDate(ev.endDate);
     const days=eventDateRange(ev).length;
-    html=`<div style="font-size:14px;color:var(--text-dim)">${d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'long'})} → ${e.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}</div><div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:2px">${days} days</div>`;
+    when=`${d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})} → ${e.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}<div class="dl-sub">${days} days</div>`;
   } else {
-    html=`<div style="font-size:14px;color:var(--text-dim)">${d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${ev.time?' at '+ev.time:''}</div>`;
+    when=`${d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}<div class="dl-sub">${ev.time?fmtTime(ev.time):'All day'} · ${relDayName(ev.date)}</div>`;
   }
-  if(ev.location)html+=`<div style="font-size:14px;margin-top:4px">📍 ${esc(ev.location)}</div>`;
-  if(ev.desc)html+=`<div style="font-size:14px;color:var(--text-dim);margin-top:6px">${esc(ev.desc)}</div>`;
-  html+=`<div style="margin-top:8px;font-size:12px;color:var(--text-faint)">By <span style="color:${cr.color||'#888'};font-weight:600">${esc(ev.creator)}</span></div>`;
+  let html=`<div class="detail-kind">${ev.type==='plan'?'Plan':'Event'}${ev.repeat&&ev.repeat!=='none'?' · repeats '+esc(ev.repeat):''}</div>`;
+  html+=`<div class="detail-name">${ev.emoji?ev.emoji+' ':''}${esc(ev.title)}</div>`;
+  html+=`<div class="detail-line"><span class="dl-icon">🗓️</span><div>${when}</div></div>`;
+  if(ev.location)html+=`<div class="detail-line"><span class="dl-icon">📍</span><div>${esc(ev.location)}</div></div>`;
+  if(ev.desc)html+=`<div class="detail-line"><span class="dl-icon">📝</span><div style="color:var(--text-dim);white-space:pre-wrap">${esc(ev.desc)}</div></div>`;
+  html+=`<div class="detail-line"><span class="dl-icon">👤</span><div class="dl-sub" style="margin-top:2px">Added by <span style="color:${cr.color||'#888'};font-weight:600">${esc(ev.creator)}</span></div></div>`;
+  if(ev.bookId&&books[ev.bookId])html+=`<button class="book-link-chip" onclick="closePanel('panel-detail');switchTab('books');openBook('${ev.bookId}')">📚 ${esc(books[ev.bookId].title)} →</button>`;
   document.getElementById('detail-info').innerHTML=html;
 
   const rDiv=document.getElementById('detail-rsvp');
   if(ev.type==='plan'){
     const rsvps=ev.rsvps||{}, myR=rsvps[me.name]||null;
-    let r='<div class="rsvp-row">';
+    let r='<div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-top:14px">'+(myR?'Your answer':'Are you in?')+'</div><div class="rsvp-row" style="margin-top:8px">';
     ['going','maybe','not'].forEach(st=>{
       const lb=st==='not'?"Can't":st[0].toUpperCase()+st.slice(1);
       r+=`<button class="rsvp-btn${myR===st?' rsvp-'+st:''}" onclick="setRsvp('${eid}','${st}')">${lb}</button>`;
     });
     r+='</div>';
     if(Object.keys(rsvps).length){
-      r+='<div style="margin:8px 0;font-size:12px;color:var(--text-dim)">';
+      r+='<div style="margin:4px 0 14px;font-size:13px;color:var(--text-dim)">';
       ['going','maybe','not'].forEach(st=>{
         const p=Object.entries(rsvps).filter(([,s])=>s===st).map(([n])=>n);
         if(p.length){const e=st==='going'?'✓':st==='maybe'?'?':'✕';r+=`<div style="margin-bottom:3px">${e} ${p.map(n=>`<span style="color:${(users[n]||{}).color||'#888'};font-weight:500">${esc(n)}</span>`).join(', ')}</div>`;}
@@ -3912,8 +4255,10 @@ async function setRsvp(eid,st){
 
 function editFromDetail(){
   const ev=events[detailId];if(!ev)return;closePanel('panel-detail');
+  evEmojiPicked=true;
   document.getElementById('ev-id').value=ev.id;
   document.getElementById('ev-away-id').value='';
+  document.getElementById('ev-book-id').value=ev.bookId||'';
   document.getElementById('ev-title').value=ev.title;
   document.getElementById('ev-date').value=ev.date;
   document.getElementById('ev-enddate').value=ev.endDate||'';
@@ -3940,6 +4285,7 @@ function editAwayInPanel(id){
   closePanel('panel-away');
   document.getElementById('ev-id').value='';
   document.getElementById('ev-away-id').value=id;
+  document.getElementById('ev-book-id').value='';
   document.getElementById('ev-title').value=a.reason||'';
   document.getElementById('ev-date').value=a.date;
   document.getElementById('ev-enddate').value=a.endDate||'';
@@ -3967,32 +4313,12 @@ function renderChat(eid){
   const isFirstRender=c.dataset.renderedFor!==eid;
 
   if(!msgs.length){
-    c.innerHTML='<div class="day-empty" style="padding:20px;font-size:13px">No messages yet</div>';
+    c.innerHTML='<div class="day-empty" style="padding:20px;font-size:14px">No messages yet. Start the conversation below.</div>';
     c.dataset.renderedFor=eid;
     return;
   }
-  c.innerHTML='';
   const seenBefore=c.dataset.seenMark?parseInt(c.dataset.seenMark,10):(lastRead[eid]||0);
-  let dividerDrawn=false;
-  msgs.forEach(m=>{
-    // Mark where the unread ones start, but only for other people's messages
-    if(!dividerDrawn&&m.ts>seenBefore&&m.author!==me.name&&seenBefore>0){
-      const line=document.createElement('div');
-      line.className='chat-new-line';
-      line.textContent='New';
-      c.appendChild(line);
-      dividerDrawn=true;
-    }
-    const div=document.createElement('div');div.className='chat-msg';
-    const u=users[m.author]||{};
-    if(m.system){
-      div.innerHTML=`<div style="text-align:center;font-size:12px;color:var(--accent);background:var(--accent-dim);padding:6px 12px;border-radius:12px;margin:4px auto;display:inline-block">${esc(m.text)}</div>`;
-      div.style.textAlign='center';
-    } else {
-      div.innerHTML=`<div class="chat-msg-head"><span class="chat-msg-name" style="color:${u.color||'#888'}">${esc(m.author)}</span><span class="chat-msg-time">${new Date(m.ts).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})}</span></div><div class="chat-msg-text">${esc(m.text)}</div>`;
-    }
-    c.appendChild(div);
-  });
+  drawMessages(c,msgs,seenBefore);
   c.dataset.renderedFor=eid;
   // Anything visible now counts as read
   markRead(eid);
@@ -4000,6 +4326,38 @@ function renderChat(eid){
   if(scroller&&(wasNearBottom||isFirstRender)){
     requestAnimationFrame(()=>{scroller.scrollTop=scroller.scrollHeight;});
   }
+}
+
+/* Chat bubbles: yours on the right, a "New" line above the first unread one,
+   and the name only shown when the speaker changes */
+function drawMessages(c,msgs,seenBefore){
+  c.innerHTML='';
+  let dividerDrawn=false, prevAuthor=null, prevTs=0;
+  msgs.forEach(m=>{
+    if(!dividerDrawn&&m.ts>seenBefore&&m.author!==me.name&&seenBefore>0){
+      const line=document.createElement('div');
+      line.className='chat-new-line';
+      line.textContent='New';
+      c.appendChild(line);
+      dividerDrawn=true;prevAuthor=null;
+    }
+    const div=document.createElement('div');
+    if(m.system){
+      div.style.textAlign='center';
+      div.innerHTML=`<div class="chat-system">${esc(m.text)}</div>`;
+      prevAuthor=null;
+    } else {
+      const u=users[m.author]||{};
+      const mine=m.author===me.name;
+      const cont=m.author===prevAuthor&&(m.ts-prevTs)<10*60*1000;
+      div.className='chat-msg'+(mine?' mine':'')+(cont?' cont':'');
+      const t=new Date(m.ts).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+      const day=new Date(m.ts).toDateString()===new Date().toDateString()?'':new Date(m.ts).toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' ';
+      div.innerHTML=`<div class="chat-msg-head">${mine?'':`<span class="chat-msg-name" style="color:${u.color||'#888'}">${esc(m.author)}</span>`}<span class="chat-msg-time">${day}${t}</span></div><div class="chat-msg-text">${esc(m.text)}</div>`;
+      prevAuthor=m.author;prevTs=m.ts;
+    }
+    c.appendChild(div);
+  });
 }
 
 async function sendChat(){
@@ -4024,8 +4382,9 @@ async function sendChat(){
    ============================================================== */
 function switchPlanSection(s){
   planSection=s;
-  document.querySelectorAll('.section-tab').forEach(b=>b.classList.toggle('active',b.dataset.section===s));
+  document.querySelectorAll('#plan-seg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.section===s));
   ['plans','polls','wheel'].forEach(id=>document.getElementById('plans-section-'+id).classList.toggle('hidden',id!==s));
+  updateFab();
 }
 
 /* ==============================================================
@@ -4108,23 +4467,37 @@ async function deletePoll2(){
 function renderPolls(){
   const c=document.getElementById('polls-list');
   const pl=Object.values(polls).sort((a,b)=>(b.created||0)-(a.created||0));
-  if(!pl.length){c.innerHTML='<div class="day-empty">No polls yet. Create one to find the best date or option.</div>';return;}
+  if(!pl.length){
+    c.innerHTML=`<div class="empty"><span class="empty-emoji">📊</span>No polls yet.<br>Ask the group to pick a date or an option.<br><button class="btn btn-sm btn-primary" onclick="openNewPoll()">+ New poll</button></div>`;
+    return;
+  }
   c.innerHTML='';
-  pl.forEach(p=>{
-    const card=document.createElement('div');
+  const open=pl.filter(p=>!p.locked), decided=pl.filter(p=>p.locked);
+  const card=p=>{
+    const el=document.createElement('div');
     const isNew=p.creator!==me.name&&!seenPolls[p.id];
-    card.className='poll-card'+(isNew?' is-new':'');
-    card.onclick=()=>openPollDetail(p.id);
+    el.className='poll-card'+(isNew?' is-new':'');
+    el.onclick=()=>openPollDetail(p.id);
     const opts=p.options?Object.values(p.options):[];
     const voteCount=p.votes?Object.keys(p.votes).length:0;
-    let locked='';
-    if(p.locked&&p.lockedOption!==null){
+    const iVoted=p.votes&&p.votes[me.name]&&Object.keys(p.votes[me.name]).length;
+    let foot='';
+    if(p.locked&&p.lockedOption!==null&&p.lockedOption!==undefined){
       const winOpt=opts[p.lockedOption];
-      locked=`<div class="poll-locked">✓ Locked: ${esc(winOpt?winOpt.label:'')}</div>`;
+      const lbl=winOpt?(p.type==='date'?formatDateLabel(winOpt.label):esc(winOpt.label)):'';
+      foot=`<div class="poll-locked">✓ Decided: ${lbl}</div>`;
+    } else if(!iVoted){
+      foot=`<div class="poll-locked" style="background:var(--primary-dim);color:var(--primary)">You haven't voted yet</div>`;
     }
-    card.innerHTML=`<span class="poll-card-type ${p.type}">${p.type==='date'?'📅 Date Poll':'📊 Poll'}</span>${isNew?'<span class="poll-new-chip">NEW</span>':''}<div class="poll-card-title">${esc(p.title)}</div><div class="poll-card-meta">${opts.length} options · ${voteCount} voted · by ${esc(p.creator)}</div>${locked}`;
-    c.appendChild(card);
-  });
+    el.innerHTML=`<span class="poll-card-type ${p.type}">${p.type==='date'?'📅 Date poll':'📊 Poll'}</span>${isNew?'<span class="poll-new-chip">NEW</span>':''}<div class="poll-card-title">${esc(p.title)}</div><div class="poll-card-meta">${opts.length} options · ${voteCount} voted · by ${esc(p.creator)}</div>${foot}`;
+    return el;
+  };
+  open.forEach(p=>c.appendChild(card(p)));
+  if(decided.length){
+    const h=document.createElement('div');h.className='search-group';h.textContent='Decided';
+    c.appendChild(h);
+    decided.forEach(p=>c.appendChild(card(p)));
+  }
 }
 
 /* ==============================================================
@@ -4245,14 +4618,14 @@ async function lockPoll(){
 function renderWheelSection(){
   const c=document.getElementById('wheel-section');
   const wl=Object.values(wheels).sort((a,b)=>(b.created||0)-(a.created||0));
-  let html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:14px;font-weight:600;color:var(--text-dim)">Saved wheels</div><button class="btn btn-sm btn-primary" onclick="openNewWheel()">+ New Wheel</button></div>';
+  let html='';
   if(!wl.length){
-    html+='<div class="day-empty">No wheels yet. Create one and add your coffee spots, restaurants, whatever you want to randomise.</div>';
+    html+=`<div class="empty"><span class="empty-emoji">🎡</span>No wheels yet.<br>Fill one with coffee spots, restaurants, whatever you can't decide on.<br><button class="btn btn-sm btn-primary" onclick="openNewWheel()">+ New wheel</button></div>`;
   } else {
     html+='<div class="wheel-presets">';
     wl.forEach(w=>{
       const items=w.items?Object.values(w.items).filter(i=>i&&i.trim()):[];
-      html+=`<div class="wheel-preset"><div onclick="openWheel('${w.id}')" style="flex:1;min-width:0;cursor:pointer"><div class="wheel-preset-name">${esc(w.name)}</div><div class="wheel-preset-meta">${items.length} items · by ${esc(w.creator)}</div></div><div style="display:flex;gap:4px;align-items:center"><button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();renameWheel('${w.id}')">Rename</button><button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteWheel('${w.id}')">✕</button></div></div>`;
+      html+=`<div class="wheel-preset"><div onclick="openWheel('${w.id}')" style="flex:1;min-width:0;cursor:pointer"><div class="wheel-preset-name">${esc(w.name)}</div><div class="wheel-preset-meta">${items.length} items · by ${esc(w.creator)}</div></div><div style="display:flex;gap:4px;align-items:center"><button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();renameWheel('${w.id}')">Rename</button><button class="btn btn-sm btn-danger" aria-label="Delete wheel" onclick="event.stopPropagation();deleteWheel('${w.id}')">✕</button></div></div>`;
     });
     html+='</div>';
   }
@@ -4601,13 +4974,14 @@ const EMOJI_HINTS=[
   [/\b(camp|hike|walk|beach)\b/i,'🏕️'],
   [/\b(wedding)\b/i,'💍'],
   [/\b(golf)\b/i,'⛳'],
+  [/\b(book|books|reading|book club)\b/i,'📚'],
 ];
 function guessEmoji(title){
   for(const [re,em] of EMOJI_HINTS){ if(re.test(title))return em; }
   return '';
 }
 
-const EMOJI_CHOICES=['','🍺','☕','🍽️','🎉','🎬','🏃','🚴','⚽','🎵','✈️','💼','🏕️','💍','⛳','🎂','🏖️'];
+const EMOJI_CHOICES=['','🍺','☕','🍽️','🎉','🎬','🏃','🚴','⚽','🎵','✈️','💼','🏕️','💍','⛳','🎂','🏖️','📚'];
 
 function renderEmojiRow(selected){
   const c=document.getElementById('ev-emoji-row');c.innerHTML='';
@@ -4615,7 +4989,7 @@ function renderEmojiRow(selected){
     const b=document.createElement('button');
     b.className='emoji-btn'+(em===selected?' active':'');
     b.textContent=em||'∅';
-    b.onclick=()=>{c.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');c.dataset.selected=em;};
+    b.onclick=()=>{evEmojiPicked=true;c.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');c.dataset.selected=em;};
     c.appendChild(b);
   });
   c.dataset.selected=selected||'';
@@ -4687,39 +5061,12 @@ function toggleEvMore(){
 }
 
 /* ==============================================================
-   UP NEXT
-   ============================================================== */
-function renderUpNext(){
-  const c=document.getElementById('upnext');
-  const today=todayStr();
-  // Include events still running (endDate >= today)
-  const upcoming=visibleEvents()
-    .filter(e=>(e.endDate||e.date)>=today)
-    .sort((a,b)=>a.date===b.date?(a.time||'').localeCompare(b.time||''):(a.date>b.date?1:-1))
-    .slice(0,3);
-  if(!upcoming.length){c.innerHTML='';return;}
-  let html='<div class="upnext-head">Up next</div>';
-  upcoming.forEach(ev=>{
-    const d=parseDate(ev.date);
-    const days=Math.round((d-parseDate(today))/86400000);
-    let when;
-    if(isMultiDay(ev)&&ev.date<=today&&ev.endDate>=today){when='Now';}
-    else when=days===0?'Today':days===1?'Tomorrow':days<7?d.toLocaleDateString('en-AU',{weekday:'short'}):d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
-    const cr=users[ev.creator]||{};
-    const span=isMultiDay(ev)?`<span class="span-badge">${eventDateRange(ev).length}d</span>`:'';
-    const un=unreadCount(ev.id);
-    html+=`<div class="upnext-card" onclick="openDetail('${ev.id}')"><span class="upnext-when">${when}</span><span style="width:3px;height:22px;border-radius:2px;background:${cr.color||'#888'};flex-shrink:0"></span><span class="upnext-title">${ev.emoji?ev.emoji+' ':''}${esc(ev.title)}</span>${span}${un>0?'<span class="unread-chip">💬 '+un+'</span>':''}${ev.time&&!isMultiDay(ev)?`<span class="upnext-time">${ev.time}</span>`:''}</div>`;
-  });
-  c.innerHTML=html;
-}
-
-/* ==============================================================
    SEARCH
    ============================================================== */
 function toggleSearch(){
   const bar=document.getElementById('search-bar');
   const results=document.getElementById('search-results');
-  const normal=document.getElementById('week-normal');
+  const normal=document.getElementById('cal-normal');
   const isOpen=bar.classList.contains('show');
   if(isOpen){
     bar.classList.remove('show');results.classList.add('hidden');normal.classList.remove('hidden');
@@ -4734,7 +5081,7 @@ function toggleSearch(){
 function renderSearch(){
   const q=document.getElementById('search-input').value.trim().toLowerCase();
   const c=document.getElementById('search-results');
-  if(!q){c.innerHTML='<div class="day-empty">Type to search your events</div>';return;}
+  if(!q){c.innerHTML='<div class="day-empty">Search by title, place or notes</div>';return;}
   const matches=visibleEvents().filter(e=>
     (e.title||'').toLowerCase().includes(q)||
     (e.location||'').toLowerCase().includes(q)||
@@ -4985,18 +5332,45 @@ async function saveProfile(){
     whSnap.forEach(c=>{ if(c.val().creator===oldName)whUpdates['wheels/'+c.key+'/creator']=newName; });
     if(Object.keys(whUpdates).length)await db.ref().update(whUpdates);
 
-    // 7. Chat message authors
-    prog.textContent='Updating messages...';
-    const chatSnap=await db.ref('chat').once('value');
-    const chatUpdates={};
-    chatSnap.forEach(evNode=>{
-      const msgs=evNode.val().messages;
-      if(!msgs)return;
-      Object.entries(msgs).forEach(([mk,m])=>{
-        if(m.author===oldName)chatUpdates['chat/'+evNode.key+'/messages/'+mk+'/author']=newName;
+    // 6c. Books: who suggested them, plus votes, progress and ratings keyed by name
+    prog.textContent='Updating books...';
+    const bkSnap=await db.ref('books').once('value');
+    const bkUpdates={};
+    bkSnap.forEach(c=>{
+      const b=c.val()||{};
+      if(b.addedBy===oldName)bkUpdates['books/'+c.key+'/addedBy']=newName;
+      ['votes','progress','ratings'].forEach(k=>{
+        if(b[k]&&b[k][oldName]!==undefined){
+          bkUpdates['books/'+c.key+'/'+k+'/'+newName]=b[k][oldName];
+          bkUpdates['books/'+c.key+'/'+k+'/'+oldName]=null;
+        }
       });
     });
-    if(Object.keys(chatUpdates).length)await db.ref().update(chatUpdates);
+    if(Object.keys(bkUpdates).length)await db.ref().update(bkUpdates);
+
+    // 7. Chat message authors. Posted messages are otherwise read-only; the
+    // rules let only the author field change, and only by someone signed in
+    // to both the old and the new name - true right now, since the new user
+    // record (step 1) copied this device's uid and the old one is removed in
+    // step 9. If older rules refuse it, carry on rather than leave the
+    // rename half done, and say so.
+    prog.textContent='Updating messages...';
+    let chatRenameDenied=false;
+    for(const root of ['chat','bookchat']){
+      const chatSnap=await db.ref(root).once('value');
+      const chatUpdates={};
+      chatSnap.forEach(node=>{
+        const msgs=(node.val()||{}).messages;
+        if(!msgs)return;
+        Object.entries(msgs).forEach(([mk,m])=>{
+          if(m&&m.author===oldName)chatUpdates[root+'/'+node.key+'/messages/'+mk+'/author']=newName;
+        });
+      });
+      if(Object.keys(chatUpdates).length){
+        try{ await db.ref().update(chatUpdates); }
+        catch(e){ if(!isDenied(e))throw e; chatRenameDenied=true; }
+      }
+    }
 
     // 8. Presence
     const presSnap=await db.ref('presence').once('value');
@@ -5018,7 +5392,7 @@ async function saveProfile(){
 
     prog.textContent='';
     buzz(30);
-    toast('Now known as '+newName);
+    toast(chatRenameDenied?'Now known as '+newName+' (older messages keep your old name)':'Now known as '+newName);
     closePanel('panel-profile');
     renderAll();renderMembers();
   } catch(e){
@@ -5051,8 +5425,10 @@ function renderDetailWheel(eid){
   const c=document.getElementById('detail-wheel');
   const wheelList=Object.values(wheels);
 
-  // No wheel attached yet
+  // No wheel attached yet. Only plans get offered one; an event is just a note on the calendar.
+  c.style.display='';
   if(!ev.wheelId||!wheels[ev.wheelId]){
+    if(ev.type!=='plan'){c.innerHTML='';c.style.display='none';return;}
     if(!wheelList.length){
       c.innerHTML=`<div class="ev-wheel-wrap"><div class="ev-wheel-empty"><span style="font-size:13px;color:var(--text-faint)">🎡 No wheels created yet</span><button class="btn btn-sm btn-secondary" onclick="closePanel('panel-detail');switchTab('plans');switchPlanSection('wheel')">Make one</button></div></div>`;
     } else {
@@ -5568,7 +5944,7 @@ async function runImport(){
 /* ==============================================================
    SETTINGS
    ============================================================== */
-function openSettings(){openPanel('panel-settings');renderProfileCard();renderRetention();renderCF();renderMembers();renderPrefs();}
+function openSettings(){openPanel('panel-settings');renderProfileCard();renderRetention();renderCF();renderPrefs();}
 
 function renderPrefs(){
   ['sound','vibrate','notify'].forEach(k=>{
@@ -5683,31 +6059,8 @@ function toggleTheme(){
 }
 
 /* ==============================================================
-   MEMBER MANAGEMENT
+   MEMBER MANAGEMENT (actions; the list lives on the Crew screen)
    ============================================================== */
-function renderMembers(){
-  const list=document.getElementById('s-members-list');
-  const ulist=Object.values(users).sort((a,b)=>a.created-b.created);
-  document.getElementById('s-member-count').textContent='('+ulist.length+')';
-  list.innerHTML='';
-  ulist.forEach(u=>{
-    const card=document.createElement('div');card.className='user-card';
-    const joined=new Date(u.created).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
-    const isSelf=u.name===me.name;
-    const adminBadge=u.admin?'<span class="admin-badge">Admin</span>':'';
-    let actions='';
-    if(isAdmin()&&!isSelf){
-      actions+=`<button class="btn btn-sm btn-secondary" onclick="adminResetCode('${escJs(u.name)}')">Reset code</button>`;
-      actions+=`<button class="btn btn-sm btn-danger" onclick="adminRemoveUser('${escJs(u.name)}')">Remove</button>`;
-    }
-    if(isAdmin()&&!isSelf&&!u.admin){
-      actions+=`<button class="btn btn-sm btn-secondary" onclick="adminPromote('${escJs(u.name)}')" title="Make admin" style="padding:5px 8px">👑</button>`;
-    }
-    card.innerHTML=`<div class="profile-avatar" style="background:${u.color};width:34px;height:34px;font-size:13px">${esc(initials(u.name))}</div><div class="user-card-info"><div class="user-card-name">${esc(u.name)} ${adminBadge}</div><div class="user-card-meta">Joined ${joined}</div></div><div class="user-card-actions">${actions}</div>`;
-    list.appendChild(card);
-  });
-}
-
 async function resetOwnCode(){
   const yes=await appConfirm('Generate a new recovery code? Your old code will stop working.',{okText:'Reset'});
   if(!yes)return;
@@ -5750,6 +6103,9 @@ async function adminRemoveUser(name){
   });
   Object.values(away).forEach(a=>{ if(a.person===name)db.ref('away/'+a.id).remove(); });
   Object.values(polls).forEach(p=>{ if(p.votes&&p.votes[name])db.ref('polls/'+p.id+'/votes/'+name).remove(); });
+  Object.values(books).forEach(b=>{
+    ['votes','progress','ratings'].forEach(k=>{ if(b[k]&&b[k][name]!==undefined)db.ref('books/'+b.id+'/'+k+'/'+name).remove(); });
+  });
   // Remove from groups
   Object.values(groups).forEach(g=>{
     const newMembers={};let idx=0;
@@ -5772,6 +6128,637 @@ async function adminPromote(name){
 }
 
 /* ==============================================================
+   CREW: who's here, how everyone's looking today, and groups
+   ============================================================== */
+const STATUS_STYLE={
+  free:{label:'Free',color:'#1D9E75'},
+  am:{label:'Free PM',color:'#EF9F27'},
+  pm:{label:'Free AM',color:'#EF9F27'},
+  busy:{label:'Busy',color:'#E24B4A'},
+  away:{label:'Away',color:'#8b6bf0'}
+};
+
+function renderCrew(){
+  const c=document.getElementById('crew-body');
+  if(!c||!me)return;
+  const availMap=buildAvailability();
+  const today=todayStr();
+  const online=new Set(onlinePeers.map(p=>p.name));
+  const ulist=Object.values(users).sort((a,b)=>{
+    if(a.name===me.name)return -1;
+    if(b.name===me.name)return 1;
+    return (online.has(b.name)-online.has(a.name))||a.name.localeCompare(b.name);
+  });
+  const freeNow=ulist.filter(u=>personState(availMap,today,u.name).state==='free').length;
+
+  let html=`<div class="crew-row" style="background:var(--primary-dim);border-color:transparent;margin-top:2px">
+    <div class="crew-info"><div class="crew-name">Invite someone</div><div class="crew-sub">Shares the app link and the access code</div></div>
+    <button class="btn btn-sm btn-primary" onclick="shareInvite()">Invite</button></div>`;
+
+  html+=`<div class="section"><div class="section-head"><span class="section-title">Today · ${freeNow} of ${ulist.length} free</span></div>`;
+  ulist.forEach(u=>{
+    const st=personState(availMap,today,u.name);
+    const sty=STATUS_STYLE[st.state]||STATUS_STYLE.free;
+    const isOn=online.has(u.name);
+    const tappable=isAdmin()&&u.name!==me.name;
+    const sub=[];
+    if(isOn)sub.push('<span style="color:var(--success);font-weight:600">Online now</span>');
+    if(st.state!=='free'&&st.reason)sub.push(esc(st.reason));
+    html+=`<div class="crew-row${tappable?' tappable':''}"${tappable?` onclick="openMember('${escJs(u.name)}')"`:''}>
+      <div class="profile-avatar" style="background:${u.color};width:40px;height:40px;font-size:14px;position:relative">${esc(initials(u.name))}${isOn?'<span style="position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:var(--success);border:2px solid var(--surface)"></span>':''}</div>
+      <div class="crew-info"><div class="crew-name">${esc(u.name)}${u.name===me.name?'<span class="you-tag">you</span>':''}${u.admin?'<span class="admin-badge">Admin</span>':''}</div>${sub.length?`<div class="crew-sub">${sub.join(' · ')}</div>`:''}</div>
+      <span class="status-chip" style="background:${sty.color}22;color:${sty.color}">${sty.label}</span>
+    </div>`;
+  });
+  if(isAdmin())html+='<p style="font-size:12px;color:var(--text-faint);margin:8px 2px 0">You\'re an admin: tap someone to reset their recovery code, make them an admin or remove them.</p>';
+  html+='</div>';
+
+  const gl=Object.values(groups);
+  html+=`<div class="section"><div class="section-head"><span class="section-title">Groups</span><button class="btn btn-sm btn-secondary" onclick="openNewGroup()">+ New group</button></div>`;
+  if(!gl.length)html+='<div class="empty" style="padding:18px">No groups yet.</div>';
+  gl.forEach(g=>{
+    const chips=g.members.map(m=>{const u=users[m]||{};return `<span class="member-chip" style="background:${u.color||'#555'}">${esc(m)}</span>`;}).join('');
+    html+=`<div class="group-card" onclick="openEditGroup('${g.id}')"><div class="group-name">${esc(g.name)}</div><div class="group-meta">${g.members.length} member${g.members.length!==1?'s':''}</div><div class="group-members">${chips}</div></div>`;
+  });
+  html+='</div>';
+  c.innerHTML=html;
+}
+
+/* Members moved here from Settings; kept as a name so older callers still repaint */
+function renderMembers(){ renderCrew(); }
+
+async function shareInvite(){
+  const url=location.origin+location.pathname;
+  const text='Join us on CMAS Social: '+url+'\nAccess code: '+appCfg.accessCode;
+  if(navigator.share){
+    try{ await navigator.share({title:'CMAS Social',text}); buzz(); return; }
+    catch(e){ if(e&&e.name==='AbortError')return; }
+  }
+  copyToClipboard(text);
+}
+
+function openMember(name){
+  const u=users[name];
+  if(!u||!isAdmin()||name===me.name)return;
+  document.getElementById('member-title').textContent=name;
+  const joined=u.created?new Date(u.created).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'';
+  const n=escJs(name);
+  document.getElementById('member-body').innerHTML=`
+    <div class="profile-preview">
+      <div class="profile-avatar" style="background:${u.color}">${esc(initials(name))}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16px">${esc(name)} ${u.admin?'<span class="admin-badge">Admin</span>':''}</div><div style="font-size:12px;color:var(--text-faint)">${joined?'Joined '+joined:''}</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+      <button class="btn btn-secondary btn-full" onclick="closePanel('panel-member');adminResetCode('${n}')">Reset their recovery code</button>
+      ${u.admin?'':`<button class="btn btn-secondary btn-full" onclick="closePanel('panel-member');adminPromote('${n}')">👑 Make them an admin</button>`}
+      <button class="btn btn-danger btn-full" onclick="closePanel('panel-member');adminRemoveUser('${n}')">Remove from the group</button>
+    </div>`;
+  openPanel('panel-member');
+}
+
+/* ==============================================================
+   BOOK CLUB
+   One book is "reading" at a time; everything else is either up for a
+   vote or on the finished shelf. Meetups are ordinary plans that carry
+   a bookId, so they get RSVPs, chat and a place on the calendar for free.
+   Discussion lives under bookchat/, not chat/, because the retention
+   sweep deletes chat threads that don't belong to an event.
+   ============================================================== */
+let activeBookId=null, bookChatRef=null, bookChatCb=null, bookChatMsgs=[], bookChatMeta={};
+let olTimer=null, olSeq=0, olResults=[];
+
+function bookVotes(b){ return Object.keys(b.votes||{}).filter(n=>b.votes[n]===true); }
+function avgRating(b){ const v=Object.values(b.ratings||{}); return v.length?v.reduce((a,c)=>a+c,0)/v.length:0; }
+function groupProgress(b){ const v=Object.values(b.progress||{}); return v.length?Math.round(v.reduce((a,c)=>a+c,0)/v.length):0; }
+function bookMeetups(id){ return visibleEvents().filter(e=>e.bookId===id).sort((a,b)=>a.date>b.date?1:-1); }
+function nextMeetup(id){ const t=todayStr(); return bookMeetups(id).find(e=>(e.endDate||e.date)>=t)||null; }
+function fmtDay(ts){ return new Date(ts).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}); }
+
+function titleHue(t){ let h=0; for(const ch of String(t))h=(h*31+ch.charCodeAt(0))%360; return h; }
+/* Coloured spine with the title on it, and the real cover over the top
+   when there is one. A cover that fails to load just removes itself. */
+function coverHtml(b,size){
+  const h=titleHue(b.title);
+  const short=String(b.title||'').length>40?String(b.title).slice(0,38)+'…':String(b.title||'');
+  return `<div class="book-cover bc-${size}" style="background:linear-gradient(145deg,hsl(${h},55%,50%),hsl(${(h+35)%360},50%,30%))"><div class="bc-fallback">${esc(short)}</div>${b.cover?`<img src="${escAttr(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`;
+}
+function miniAvatar(name){
+  const u=users[name]||{};
+  return `<span class="mini-avatar" style="background:${u.color||'#666'}" title="${escAttr(name)}">${esc(initials(name))}</span>`;
+}
+function progressLabel(b,pct){
+  pct=+pct||0;
+  if(pct>=100)return 'Finished ✓';
+  if(b.pages&&pct>0)return pct+'% · p'+Math.round(b.pages*pct/100);
+  return pct+'%';
+}
+
+function renderBooks(){
+  const c=document.getElementById('books-body');
+  if(!c||!me)return;
+  const all=Object.values(books);
+  const reading=all.filter(b=>b.status==='reading').sort((a,b)=>(b.started||0)-(a.started||0));
+  const suggested=all.filter(b=>b.status==='suggested')
+    .sort((a,b)=>bookVotes(b).length-bookVotes(a).length||(a.created||0)-(b.created||0));
+  const done=all.filter(b=>b.status==='done').sort((a,b)=>(b.finished||0)-(a.finished||0));
+
+  let html='';
+  if(reading.length){
+    reading.forEach(b=>{html+=nowCardHtml(b);});
+  } else if(!suggested.length){
+    html+=`<div class="empty" style="margin-top:4px"><span class="empty-emoji">📚</span>The club's shelf is empty.<br>Suggest a book, everyone votes, and the winner becomes the club read.<br><button class="btn btn-sm btn-primary" onclick="openNewBook()">+ Suggest a book</button></div>`;
+  } else {
+    html+=`<div class="empty" style="margin-top:4px"><span class="empty-emoji">📖</span>No club book on the go.<br>Vote below, then open the winner and tap <b>Start reading</b>.</div>`;
+  }
+
+  if(suggested.length){
+    const top=bookVotes(suggested[0]).length;
+    html+=`<div class="section"><div class="section-head"><span class="section-title">Up next · vote for your picks</span><button class="link-btn" style="padding:4px 2px" onclick="openNewBook()">+ Suggest</button></div>`;
+    suggested.forEach(b=>{html+=bookRowHtml(b,top);});
+    html+='</div>';
+  } else if(reading.length){
+    html+=`<div class="section"><div class="section-head"><span class="section-title">Up next</span></div><div class="empty" style="padding:18px">Nothing lined up for after this one.<br><button class="btn btn-sm btn-secondary" onclick="openNewBook()">+ Suggest the next book</button></div></div>`;
+  }
+
+  if(done.length){
+    html+=`<div class="section"><div class="section-head"><span class="section-title">Finished · ${done.length}</span></div><div class="shelf">`;
+    done.forEach(b=>{
+      const avg=avgRating(b);
+      html+=`<div class="shelf-item" onclick="openBook('${b.id}')">${coverHtml(b,'shelf')}<div class="shelf-title">${esc(b.title)}</div>${avg?`<div class="shelf-rating">★ ${avg.toFixed(1)}</div>`:''}</div>`;
+    });
+    html+='</div></div>';
+  }
+  c.innerHTML=html;
+}
+
+function nowCardHtml(b){
+  const mine=b.progress[me.name]||0;
+  const readers=Object.keys(b.progress).filter(n=>users[n]);
+  const nm=nextMeetup(b.id);
+  const unread=bookUnread(b.id);
+  const meta=[];
+  if(b.pages)meta.push(b.pages+' pages');
+  if(b.started)meta.push('started '+new Date(b.started).toLocaleDateString('en-AU',{day:'numeric',month:'short'}));
+  const meetTxt=nm?parseDate(nm.date).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+(nm.time?' · '+fmtTime(nm.time):''):'';
+  return `<div class="now-card" onclick="openBook('${b.id}')">
+    <div class="now-top">${coverHtml(b,'md')}<div style="flex:1;min-width:0">
+      <div class="now-label">Now reading</div>
+      <div class="now-title">${esc(b.title)}</div>
+      ${b.author?`<div class="now-author">${esc(b.author)}</div>`:''}
+      <div class="now-meta">${meta.length?`<span>${meta.join(' · ')}</span>`:''}${nm?`<span style="color:var(--accent);font-weight:600">🗓️ Meetup ${meetTxt}</span>`:'<span>No meetup planned yet</span>'}</div>
+    </div></div>
+    <div class="my-progress" onclick="event.stopPropagation()">
+      <div class="my-progress-head"><span>Your progress</span><span id="myprog-${b.id}">${progressLabel(b,mine)}</span></div>
+      <input type="range" min="0" max="100" step="5" value="${mine}" aria-label="Your progress through ${escAttr(b.title)}" oninput="previewProgress('${b.id}',this.value,'myprog-')" onchange="setProgress('${b.id}',this.value)">
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+      ${readers.length?`<div class="avatar-stack">${readers.slice(0,6).map(miniAvatar).join('')}</div>`:''}
+      <div style="flex:1;font-size:12px;color:var(--text-dim)">${readers.length?readers.length+' reading · group average '+groupProgress(b)+'%':'Nobody has logged progress yet'}</div>
+    </div>
+    <div class="now-actions" onclick="event.stopPropagation()">
+      <button class="btn btn-secondary btn-sm" onclick="openBook('${b.id}')">💬 Discuss${unread?`<span class="section-badge">${unread>9?'9+':unread}</span>`:''}</button>
+      ${nm?`<button class="btn btn-secondary btn-sm" onclick="openDetail('${nm.id}')">Meetup details</button>`:`<button class="btn btn-primary btn-sm" onclick="planBookMeetup('${b.id}')">Plan a meetup</button>`}
+    </div>
+  </div>`;
+}
+
+function bookRowHtml(b,top){
+  const v=bookVotes(b);
+  const mineV=b.votes[me.name]===true;
+  const isNew=b.addedBy!==me.name&&!seenBooks[b.id];
+  const leader=v.length>0&&v.length===top;
+  const un=bookUnread(b.id);
+  return `<div class="book-row${isNew?' is-new':''}" onclick="openBook('${b.id}')">
+    ${coverHtml(b,'sm')}
+    <div class="book-row-info">
+      <div class="book-row-title">${esc(b.title)}</div>
+      ${b.author?`<div class="book-row-author">${esc(b.author)}</div>`:''}
+      <div class="book-row-meta">${v.length?`<span class="avatar-stack">${v.slice(0,5).map(miniAvatar).join('')}</span>`:''}<span>from ${esc(b.addedBy||'')}${isNew?' · <b style="color:var(--danger)">new</b>':''}</span>${un?`<span class="unread-chip">💬 ${un}</span>`:''}</div>
+    </div>
+    <button class="vote-btn${mineV?' voted':''}${leader?' leader':''}" onclick="event.stopPropagation();toggleBookVote('${b.id}')" aria-label="${mineV?'Remove your vote':'Vote for this book'}" aria-pressed="${mineV}"><span>${mineV?'♥':'♡'}</span>${v.length}</button>
+  </div>`;
+}
+
+function previewProgress(id,val,prefix){
+  const b=books[id];if(!b)return;
+  const el=document.getElementById(prefix+id);
+  if(el)el.textContent=progressLabel(b,val);
+}
+
+async function setProgress(id,val){
+  const b=books[id];if(!b)return;
+  const pct=Math.max(0,Math.min(100,Math.round(+val/5)*5));
+  try{
+    await db.ref('books/'+id+'/progress/'+me.name).set(pct);
+    buzz(8);
+    if(pct>=100){chime('win');toast('Finished! 🎉');}
+  }catch(e){ toast('Could not save your progress'); }
+}
+
+async function toggleBookVote(id){
+  const b=books[id];if(!b||b.status!=='suggested')return;
+  const ref=db.ref('books/'+id+'/votes/'+me.name);
+  buzz(8);
+  try{
+    if(b.votes[me.name]===true)await ref.remove();
+    else await ref.set(true);
+  }catch(e){ toast('Could not save your vote'); }
+}
+
+/* ---------- suggest / edit ---------- */
+function openNewBook(){
+  document.getElementById('book-edit-title').textContent='Suggest a book';
+  document.getElementById('bk-save-btn').textContent='Add to the list';
+  document.getElementById('bk-delete-btn').classList.add('hidden');
+  document.getElementById('bk-search-field').classList.remove('hidden');
+  ['bk-id','bk-search','bk-title','bk-author','bk-pages','bk-blurb','bk-cover'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('bk-results').innerHTML='';
+  document.getElementById('bk-search-hint').textContent='Fills in the details and cover for you. Searches Open Library.';
+  document.getElementById('bk-err').textContent='';
+  renderBookCoverPreview();
+  openPanel('panel-book-edit');
+  setTimeout(()=>document.getElementById('bk-search').focus(),150);
+}
+
+function editBook(id){
+  const b=books[id];if(!b)return;
+  if(b.addedBy!==me.name&&!isAdmin()){toast('Only whoever suggested it, or an admin, can edit this');return;}
+  document.getElementById('book-edit-title').textContent='Edit book';
+  document.getElementById('bk-save-btn').textContent='Save';
+  document.getElementById('bk-delete-btn').classList.remove('hidden');
+  document.getElementById('bk-search-field').classList.add('hidden');
+  document.getElementById('bk-id').value=id;
+  document.getElementById('bk-search').value='';
+  document.getElementById('bk-title').value=b.title;
+  document.getElementById('bk-author').value=b.author||'';
+  document.getElementById('bk-pages').value=b.pages||'';
+  document.getElementById('bk-blurb').value=b.blurb||'';
+  document.getElementById('bk-cover').value=b.cover||'';
+  document.getElementById('bk-results').innerHTML='';
+  document.getElementById('bk-err').textContent='';
+  renderBookCoverPreview();
+  openPanel('panel-book-edit');
+}
+
+function renderBookCoverPreview(){
+  const cover=document.getElementById('bk-cover').value;
+  const title=document.getElementById('bk-title').value.trim()||'Title';
+  document.getElementById('bk-cover-preview').innerHTML=coverHtml({title,cover},'md')+
+    (cover?`<button class="link-btn" style="font-size:12px;padding:6px 0;display:block" onclick="document.getElementById('bk-cover').value='';renderBookCoverPreview()">Remove cover</button>`:'');
+}
+
+function onBookSearchInput(){
+  clearTimeout(olTimer);
+  const q=document.getElementById('bk-search').value.trim();
+  const hint=document.getElementById('bk-search-hint');
+  if(q.length<3){
+    olSeq++;
+    document.getElementById('bk-results').innerHTML='';
+    hint.textContent='Fills in the details and cover for you. Searches Open Library.';
+    return;
+  }
+  hint.textContent='Searching…';
+  olTimer=setTimeout(()=>searchOpenLibrary(q),400);
+}
+
+async function searchOpenLibrary(q){
+  const seq=++olSeq;
+  const res=document.getElementById('bk-results');
+  const hint=document.getElementById('bk-search-hint');
+  try{
+    const r=await fetch('https://openlibrary.org/search.json?limit=6&fields=key,title,author_name,cover_i,number_of_pages_median,first_publish_year&q='+encodeURIComponent(q));
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    if(seq!==olSeq)return;   // a newer search has started
+    olResults=(data.docs||[]).filter(d=>d&&typeof d.title==='string').slice(0,6).map(d=>({
+      title:d.title.slice(0,200),
+      author:Array.isArray(d.author_name)&&typeof d.author_name[0]==='string'?d.author_name[0].slice(0,120):'',
+      pages:Number.isInteger(d.number_of_pages_median)&&d.number_of_pages_median>0&&d.number_of_pages_median<=20000?d.number_of_pages_median:0,
+      cover:Number.isInteger(d.cover_i)&&d.cover_i>0?'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg':'',
+      year:Number.isInteger(d.first_publish_year)?d.first_publish_year:''
+    }));
+    if(!olResults.length){hint.textContent='No matches. Type the details in below instead.';res.innerHTML='';return;}
+    hint.textContent='Tap the right one:';
+    res.innerHTML=olResults.map((b,i)=>`<button class="ol-result" onclick="pickOlResult(${i})">${coverHtml(b,'sm')}<div style="min-width:0"><div style="font-weight:600;font-size:14px">${esc(b.title)}</div><div style="font-size:12px;color:var(--text-dim)">${esc(b.author||'Unknown author')}${b.year?' · '+b.year:''}${b.pages?' · '+b.pages+' pages':''}</div></div></button>`).join('');
+  }catch(e){
+    if(seq!==olSeq)return;
+    hint.textContent="Couldn't reach Open Library. Type the details in below instead.";
+    res.innerHTML='';
+  }
+}
+
+function pickOlResult(i){
+  const b=olResults[i];if(!b)return;
+  document.getElementById('bk-title').value=b.title;
+  document.getElementById('bk-author').value=b.author;
+  document.getElementById('bk-pages').value=b.pages||'';
+  document.getElementById('bk-cover').value=b.cover;
+  document.getElementById('bk-results').innerHTML='';
+  document.getElementById('bk-search').value='';
+  document.getElementById('bk-search-hint').textContent='Filled in from Open Library. Check it looks right.';
+  renderBookCoverPreview();
+  buzz(8);
+}
+
+const saveBook=oneAtATime(writeBook,e=>{document.getElementById('bk-err').textContent='Could not save: '+e.message;});
+
+async function writeBook(){
+  const err=document.getElementById('bk-err');
+  err.textContent='';
+  const id=document.getElementById('bk-id').value;
+  const title=document.getElementById('bk-title').value.trim();
+  const author=document.getElementById('bk-author').value.trim();
+  const pagesRaw=parseInt(document.getElementById('bk-pages').value,10);
+  const pages=Number.isInteger(pagesRaw)&&pagesRaw>0&&pagesRaw<=20000?pagesRaw:0;
+  const cover=COVER_RE.test(document.getElementById('bk-cover').value)?document.getElementById('bk-cover').value:'';
+  const blurb=document.getElementById('bk-blurb').value.trim().slice(0,2000);
+  if(!title){err.textContent='Give it a title';return;}
+
+  if(id){
+    const b=books[id];if(!b)return;
+    if(b.addedBy!==me.name&&!isAdmin()){err.textContent='Only whoever suggested it, or an admin, can edit this';return;}
+    await db.ref('books/'+id).update({title:title.slice(0,200),author:author.slice(0,120),pages:pages||null,cover:cover||null,blurb:blurb||null,updated:Date.now()});
+    toast('Saved');
+  } else {
+    const dup=Object.values(books).find(b=>b.status!=='done'&&b.title.toLowerCase()===title.toLowerCase());
+    if(dup){err.textContent='That one is already on the list';return;}
+    const data={title:title.slice(0,200),author:author.slice(0,120),addedBy:me.name,status:'suggested',created:Date.now(),votes:{[me.name]:true}};
+    if(pages)data.pages=pages;
+    if(cover)data.cover=cover;
+    if(blurb)data.blurb=blurb;
+    await db.ref('books').push().set(data);
+    toast('Added to the list');
+  }
+  buzz();
+  closePanel('panel-book-edit');
+}
+
+async function deleteBook(){
+  const id=document.getElementById('bk-id').value;
+  const b=books[id];if(!b)return;
+  if(b.addedBy!==me.name&&!isAdmin())return;
+  const ok=await appConfirm('Delete "'+b.title+'"? Its votes, ratings and discussion go with it.',{okText:'Delete',danger:true});
+  if(!ok)return;
+  // Meetups stay on the calendar, they just stop pointing at the book
+  const up={};
+  Object.values(events).forEach(e=>{ if(e.bookId===id)up['events/'+e.id+'/bookId']=null; });
+  up['books/'+id]=null;
+  up['bookchat/'+id]=null;
+  await db.ref().update(up);
+  toast('Deleted');
+  closePanel('panel-book-edit');
+  closePanel('panel-book');
+}
+
+/* ---------- status changes ---------- */
+async function startBook(id){
+  const b=books[id];if(!b)return;
+  const cur=Object.values(books).filter(x=>x.status==='reading'&&x.id!==id);
+  const msg=cur.length
+    ? 'Start "'+b.title+'" as the club book? "'+cur[0].title+'" will move to Finished.'
+    : 'Start "'+b.title+'" as the club book?';
+  if(!await appConfirm(msg,{okText:'Start reading'}))return;
+  const up={};
+  cur.forEach(x=>{ up['books/'+x.id+'/status']='done'; up['books/'+x.id+'/finished']=Date.now(); });
+  up['books/'+id+'/status']='reading';
+  up['books/'+id+'/started']=Date.now();
+  await db.ref().update(up);
+  db.ref('bookchat/'+id+'/messages').push({author:me.name,text:'📖 '+me.name+' started this as the club book',ts:firebase.database.ServerValue.TIMESTAMP,system:true}).catch(()=>{});
+  chime('win');buzz(30);
+  toast('Now reading: '+b.title);
+}
+
+async function finishBook(id){
+  const b=books[id];if(!b)return;
+  if(!await appConfirm('Mark "'+b.title+'" as finished? It moves to the shelf, where everyone can rate it.',{okText:'Finished'}))return;
+  await db.ref('books/'+id).update({status:'done',finished:Date.now()});
+  buzz();toast('On the shelf. Rate it below!');
+}
+
+async function rateBook(id,n){
+  const b=books[id];if(!b)return;
+  const ref=db.ref('books/'+id+'/ratings/'+me.name);
+  buzz(8);
+  if(b.ratings[me.name]===n)await ref.remove();
+  else await ref.set(n);
+}
+
+function planBookMeetup(id){
+  const b=books[id];if(!b)return;
+  openNewEvent('plan',dkOf(addDays(new Date(),7)));
+  document.getElementById('ev-title').value='Book club: '+b.title;
+  evEmojiPicked=true;
+  renderEmojiRow('📚');
+  document.getElementById('ev-book-id').value=id;
+}
+
+/* ---------- detail ---------- */
+function openBook(id){
+  if(!books[id])return;
+  activeBookId=id;
+  markBookSeen(id);
+  const chatEl=document.getElementById('book-chat');
+  chatEl.dataset.renderedFor='';
+  chatEl.dataset.seenMark=String(lastRead['b:'+id]||0);
+  renderBookDetail(id);
+  openPanel('panel-book');
+  attachBookChatListener(id);
+}
+
+function readerRow(b,name){
+  const u=users[name]||{};
+  const pct=b.progress[name]||0;
+  return `<div class="reader-row">${miniAvatar(name)}<span style="width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:${u.color||'inherit'}">${esc(name)}</span><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${u.color||'var(--primary)'}"></div></div><span class="reader-pct">${pct>=100?'✓':pct+'%'}</span></div>`;
+}
+
+function renderBookDetail(id){
+  const b=books[id];if(!b)return;
+  const canEdit=b.addedBy===me.name||isAdmin();
+  document.getElementById('book-edit-btn').classList.toggle('hidden',!canEdit);
+  const adder=users[b.addedBy]||{};
+  const statusTxt={suggested:'Up for a vote',reading:'Reading now',done:'Finished'}[b.status];
+  let html=`<div class="book-hero">${coverHtml(b,'lg')}<div style="flex:1;min-width:0">
+    <span class="status-badge ${b.status}">${statusTxt}</span>
+    <div class="book-hero-title" style="margin-top:8px">${esc(b.title)}</div>
+    ${b.author?`<div class="book-hero-author">${esc(b.author)}</div>`:''}
+    <div class="book-hero-meta">${b.pages?b.pages+' pages<br>':''}Suggested by <span style="color:${adder.color||'#888'};font-weight:600">${esc(b.addedBy||'')}</span>${b.started?'<br>Started '+fmtDay(b.started):''}${b.finished?'<br>Finished '+fmtDay(b.finished):''}</div>
+  </div></div>`;
+  if(b.blurb)html+=`<div class="book-block"><div style="font-size:15px;line-height:1.5;color:var(--text-dim);white-space:pre-wrap">${esc(b.blurb)}</div></div>`;
+
+  if(b.status==='suggested'){
+    const v=bookVotes(b);
+    const mineV=b.votes[me.name]===true;
+    html+=`<div class="book-block"><div class="book-block-title">Votes · ${v.length}</div>
+      ${v.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${v.map(n=>`<span class="member-chip" style="background:${(users[n]||{}).color||'#666'}">${esc(n)}</span>`).join('')}</div>`:''}
+      <div style="display:flex;gap:8px">
+        <button class="btn ${mineV?'btn-secondary':'btn-primary'}" style="flex:1" onclick="toggleBookVote('${id}')">${mineV?'♥ Voted · undo':'♡ Vote for this'}</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="startBook('${id}')">Start reading</button>
+      </div></div>`;
+  } else if(b.status==='reading'){
+    const mine=b.progress[me.name]||0;
+    const others=Object.keys(b.progress).filter(n=>n!==me.name&&users[n]).sort((x,y)=>(b.progress[y]||0)-(b.progress[x]||0));
+    html+=`<div class="book-block"><div class="book-block-title">Progress</div>
+      <div class="my-progress" style="margin-top:0">
+        <div class="my-progress-head"><span>You</span><span id="myprog-d-${id}">${progressLabel(b,mine)}</span></div>
+        <input type="range" min="0" max="100" step="5" value="${mine}" aria-label="Your progress" oninput="previewProgress('${id}',this.value,'myprog-d-')" onchange="setProgress('${id}',this.value)">
+      </div>
+      ${others.length?`<div style="margin-top:10px">${others.map(n=>readerRow(b,n)).join('')}</div>`:'<div style="font-size:13px;color:var(--text-dim);margin-top:6px">Nobody else has logged progress yet.</div>'}
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" style="flex:1" onclick="planBookMeetup('${id}')">Plan a meetup</button>
+        <button class="btn btn-secondary" style="flex:1" onclick="finishBook('${id}')">Mark finished</button>
+      </div></div>`;
+  } else {
+    const mineR=b.ratings[me.name]||0;
+    const n=Object.keys(b.ratings).length;
+    html+=`<div class="book-block"><div class="book-block-title">Your rating</div>
+      <div class="stars">${[1,2,3,4,5].map(i=>`<button class="star-btn${i<=mineR?' on':''}" onclick="rateBook('${id}',${i})" aria-label="${i} star${i>1?'s':''}">★</button>`).join('')}</div>
+      ${n?`<div style="font-size:13px;color:var(--text-dim);margin-top:8px">Group average <b style="color:var(--warning)">${avgRating(b).toFixed(1)} ★</b> from ${n} · ${Object.entries(b.ratings).map(([nm,r])=>esc(nm)+' '+r+'★').join(', ')}</div>`:'<div style="font-size:13px;color:var(--text-dim);margin-top:8px">Nobody has rated it yet.</div>'}
+    </div>`;
+  }
+
+  const ms=bookMeetups(id);
+  if(ms.length){
+    const t=todayStr();
+    html+=`<div class="book-block"><div class="book-block-title">Meetups</div>${ms.map(e=>{
+      const going=e.rsvps?Object.values(e.rsvps).filter(s=>s==='going').length:0;
+      const past=(e.endDate||e.date)<t;
+      return `<div class="meetup-row" style="${past?'opacity:.6':''}" onclick="openDetail('${e.id}')"><span>🗓️</span><div style="flex:1;min-width:0"><div style="font-weight:600">${parseDate(e.date).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}${e.time?' · '+fmtTime(e.time):''}</div><div style="font-size:12px;color:var(--text-dim)">${e.location?esc(e.location)+' · ':''}${going} going</div></div><span style="color:var(--text-faint)">›</span></div>`;
+    }).join('')}</div>`;
+  }
+  document.getElementById('book-info').innerHTML=html;
+}
+
+/* ---------- discussion ---------- */
+function detachBookChatListener(){
+  if(bookChatRef&&bookChatCb)db.ref('bookchat/'+bookChatRef+'/messages').off('value',bookChatCb);
+  bookChatRef=null;bookChatCb=null;
+}
+
+function attachBookChatListener(id){
+  detachBookChatListener();
+  bookChatRef=id;
+  bookChatCb=snap=>{
+    const msgs=[];
+    snap.forEach(c=>{const m=c.val();if(m&&m.text)msgs.push(m);});
+    msgs.sort((a,b)=>(a.ts||0)-(b.ts||0));
+    bookChatMsgs=msgs;
+    renderBookChat(id);
+  };
+  db.ref('bookchat/'+id+'/messages').on('value',bookChatCb);
+}
+
+function renderBookChat(id){
+  const c=document.getElementById('book-chat');
+  const scroller=document.getElementById('book-scroll');
+  const wasNearBottom=!scroller||(scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight)<120;
+  const isFirstRender=c.dataset.renderedFor!==id;
+  if(!bookChatMsgs.length){
+    c.innerHTML='<div class="day-empty" style="padding:20px;font-size:14px">No discussion yet. What did you think?</div>';
+    c.dataset.renderedFor=id;
+    return;
+  }
+  drawMessages(c,bookChatMsgs,c.dataset.seenMark?parseInt(c.dataset.seenMark,10):(lastRead['b:'+id]||0));
+  c.dataset.renderedFor=id;
+  markBookRead(id);
+  // Opening a book shows the book first; after that, follow new messages if you're at the bottom
+  if(scroller&&!isFirstRender&&wasNearBottom)requestAnimationFrame(()=>{scroller.scrollTop=scroller.scrollHeight;});
+}
+
+async function sendBookChat(){
+  const input=document.getElementById('book-chat-input');
+  const text=input.value.trim();
+  if(!text||!activeBookId)return;
+  input.value='';
+  try{
+    await db.ref('bookchat/'+activeBookId+'/messages').push({author:me.name,text,ts:firebase.database.ServerValue.TIMESTAMP});
+    const scroller=document.getElementById('book-scroll');
+    if(scroller)requestAnimationFrame(()=>{scroller.scrollTop=scroller.scrollHeight;});
+  }catch(e){
+    toast('Message failed to send');
+    input.value=text;
+  }
+}
+
+/* ---------- unread for books ---------- */
+let _bookChatPrimed=false;
+function attachBookChatMetaListener(){
+  db.ref('bookchat').on('value',snap=>{
+    const prev=bookChatMeta, next={};
+    snap.forEach(node=>{
+      let count=0,lastTs=0,newest='';
+      const times=[];
+      node.child('messages').forEach(m=>{
+        const v=m.val();
+        if(!v||!v.ts||v.system)return;
+        count++;times.push({ts:v.ts,author:v.author});
+        if(v.ts>lastTs){lastTs=v.ts;newest=v.author;}
+      });
+      if(count)next[node.key]={count,lastTs,newest,newerThan:seen=>times.filter(t=>t.ts>seen&&t.author!==me.name).length};
+    });
+    bookChatMeta=next;
+    if(_bookChatPrimed){
+      let fresh=0,who='',what='';
+      Object.keys(next).forEach(id=>{
+        const before=prev[id], after=next[id];
+        if(before&&after.lastTs<=before.lastTs)return;
+        if(after.newest===me.name)return;
+        if(id===activeBookId&&!document.hidden)return;
+        fresh++;who=after.newest;what=(books[id]&&books[id].title)||'a book';
+      });
+      if(fresh){
+        chime('msg');
+        systemNotify(fresh===1?who+' on '+what:fresh+' new book club messages','','cmas-bookchat');
+      }
+    }
+    _bookChatPrimed=true;
+    renderUnreadBadges();
+  });
+}
+
+function bookUnread(id){
+  const m=bookChatMeta[id];
+  if(!m||!m.lastTs)return 0;
+  const seen=lastRead['b:'+id]||0;
+  if(m.lastTs<=seen)return 0;
+  return m.newerThan(seen);
+}
+
+function unreadBookThreads(){
+  return Object.values(books)
+    .map(b=>({book:b,n:bookUnread(b.id),meta:bookChatMeta[b.id]}))
+    .filter(x=>x.n>0)
+    .sort((a,b)=>(b.meta.lastTs||0)-(a.meta.lastTs||0));
+}
+
+function markBookRead(id){
+  const m=bookChatMeta[id];
+  const ts=Math.max(m&&m.lastTs?m.lastTs:0,Date.now());
+  if((lastRead['b:'+id]||0)>=ts)return;
+  lastRead['b:'+id]=ts;
+  saveLastRead();
+  renderUnreadBadges();
+}
+
+/* Books someone else suggested that we haven't opened yet */
+function newBooks(){
+  if(!me)return [];
+  return Object.values(books)
+    .filter(b=>b.status==='suggested'&&b.addedBy!==me.name&&!seenBooks[b.id])
+    .sort((a,b)=>(b.created||0)-(a.created||0));
+}
+function saveSeenBooks(){ try{ localStorage.setItem('cmas-seenbooks',JSON.stringify(seenBooks)); }catch(e){} }
+function markBookSeen(id){
+  if(seenBooks[id])return;
+  seenBooks[id]=Date.now();
+  saveSeenBooks();
+  renderUnreadBadges();
+}
+function markAllBooksSeen(){
+  Object.values(books).forEach(b=>{ seenBooks[b.id]=seenBooks[b.id]||Date.now(); });
+  saveSeenBooks();
+}
+
+/* ==============================================================
    PANELS
    ============================================================== */
 /* Panels are a navigation stack, not just floating sheets.
@@ -5785,6 +6772,7 @@ function _shutPanel(id){
   const el=document.getElementById(id);
   if(el){ el.classList.remove('open'); el.style.zIndex=''; }
   if(id==='panel-detail'){detachChatListener();detailId=null;renderUnreadBadges();}
+  if(id==='panel-book'){detachBookChatListener();activeBookId=null;renderUnreadBadges();}
 }
 
 function openPanel(id){
@@ -5933,8 +6921,6 @@ function attachHorizontalSwipe(el,onLeft,onRight){
 function initSwipeNav(){
   const weekStrip=document.getElementById('week-strip');
   if(weekStrip)attachHorizontalSwipe(weekStrip,weekNext,weekPrev);
-  const dayEvents=document.getElementById('day-events');
-  if(dayEvents)attachHorizontalSwipe(dayEvents,weekNext,weekPrev);
   const monthGrid=document.getElementById('month-grid');
   if(monthGrid)attachHorizontalSwipe(monthGrid,monthNext,monthPrev);
   const heatGrid=document.getElementById('heat-grid');
